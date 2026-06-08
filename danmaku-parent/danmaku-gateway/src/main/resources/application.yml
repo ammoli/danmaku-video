@@ -1,0 +1,119 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    web-application-type: reactive
+  application:
+    name: danmaku-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        import-check:
+          enabled: false
+    gateway:
+      routes:
+        - id: danmaku-admin-video
+          uri: lb://danmaku-video
+          predicates:
+            - Path=/api/admin/video/**
+        - id: danmaku-admin-danmaku
+          uri: lb://danmaku-danmaku
+          predicates:
+            - Path=/api/admin/danmaku/**
+        - id: danmaku-admin
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/admin/**
+        - id: danmaku-user
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/user/**
+        - id: danmaku-oss
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/oss/**
+        - id: danmaku-video
+          uri: lb://danmaku-video
+          predicates:
+            - Path=/api/video/**
+        - id: danmaku-comment
+          uri: lb://danmaku-video
+          predicates:
+            - Path=/api/comment/**
+        - id: danmaku-danmaku
+          uri: lb://danmaku-danmaku
+          predicates:
+            - Path=/api/danmaku/**
+        - id: danmaku-notification
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/notification/**
+        - id: danmaku-report
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/report/**
+        - id: danmaku-creator-stats
+          uri: lb://danmaku-video
+          predicates:
+            - Path=/api/creator/stats/**
+        - id: danmaku-creator
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/creator/**
+        - id: danmaku-announcement
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/announcement/**
+        - id: danmaku-recommend
+          uri: lb://danmaku-video
+          predicates:
+            - Path=/api/recommend/**
+        - id: danmaku-follow
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/user/follow/**
+        - id: danmaku-message
+          uri: lb://danmaku-user
+          predicates:
+            - Path=/api/message/**
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+
+dubbo:
+  registry:
+    address: nacos://127.0.0.1:8848
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10000
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowType: COUNT_BASED
+    instances:
+      danmaku-user:
+        baseConfig: default
+      danmaku-video:
+        baseConfig: default
+      danmaku-danmaku:
+        baseConfig: default
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 5s
+    instances:
+      danmaku-user:
+        baseConfig: default
+      danmaku-video:
+        baseConfig: default
+      danmaku-danmaku:
+        baseConfig: default
