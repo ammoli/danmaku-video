@@ -33,10 +33,10 @@ public class DanmakuServiceImpl implements DanmakuService {
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 
-    @DubboReference(version = "1.0.0", protocol = "dubbo", check = false, timeout = 3000)
+    @DubboReference(version = "1.0.0", protocol = "dubbo", timeout = 3000)
     private UserDubboService userDubboService;
 
-    @DubboReference(version = "1.0.0", protocol = "dubbo", check = false, timeout = 3000)
+    @DubboReference(version = "1.0.0", protocol = "dubbo", timeout = 3000)
     private VideoDubboService videoDubboService;
 
     private static final String DANMAKU_CACHE_KEY = "danmaku:video:";
@@ -89,7 +89,12 @@ public class DanmakuServiceImpl implements DanmakuService {
 
         DanmakuDTO dto = new DanmakuDTO();
         BeanUtils.copyProperties(danmaku, dto);
-        dto.setUsername("用户" + request.getUserId());
+        try {
+            UserDTO user = userDubboService.getUserById(request.getUserId());
+            dto.setUsername(user != null ? user.getUsername() : "用户" + request.getUserId());
+        } catch (Exception e) {
+            dto.setUsername("用户" + request.getUserId());
+        }
 
         String cacheKey = DANMAKU_CACHE_KEY + request.getVideoId();
         redisTemplate.delete(cacheKey);
@@ -123,14 +128,7 @@ public class DanmakuServiceImpl implements DanmakuService {
     }
 
     private List<DanmakuDTO> convertToDTOList(List<Danmaku> danmakuList) {
-        List<DanmakuDTO> result = new ArrayList<>();
-        for (Danmaku danmaku : danmakuList) {
-            DanmakuDTO dto = new DanmakuDTO();
-            BeanUtils.copyProperties(danmaku, dto);
-            dto.setUsername("用户" + danmaku.getUserId());
-            result.add(dto);
-        }
-        return result;
+        return convertToDTOListWithUsername(danmakuList);
     }
 
     @Override

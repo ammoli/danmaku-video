@@ -18,14 +18,14 @@ export const userApi = {
   },
 
   updateUsername(username) {
-    return request.put('/user/username', { username })
+    return request.put('/user/username', null, { params: { username } })
   },
 
   updateUserInfo(data) {
-    return request.put('/user/info', data)
+    return request.put('/user/info', null, { params: data })
   },
 
   updatePassword(oldPassword, newPassword) {
-    return request.put('/user/password', { oldPassword, newPassword })
+    return request.put('/user/password', null, { params: { oldPassword, newPassword } })
   }
 }

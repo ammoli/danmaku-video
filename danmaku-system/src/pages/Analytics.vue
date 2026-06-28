@@ -1,7 +1,8 @@
 <template>
   <div class="space-y-6">
-    <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold text-slate-100">数据分析</h1>
+    <div>
+      <h1 class="text-2xl font-bold text-slate-50 tracking-tight">数据分析</h1>
+      <p class="text-sm text-slate-500 mt-1">平台运营数据可视化分析</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -19,21 +20,30 @@
       </StatCard>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-surface rounded-xl p-6 border border-surface-light">
-        <h3 class="text-base font-medium text-slate-200 mb-4">弹幕趋势（近7天）</h3>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="glass-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold text-slate-100">弹幕趋势（近7天）</h3>
+          <span class="text-xs text-slate-500 px-2 py-0.5 rounded-md bg-white/5">7D</span>
+        </div>
         <TrendChart v-if="trendData.length" :data="trendData" />
         <div v-else class="h-[280px] flex items-center justify-center text-slate-500">暂无数据</div>
       </div>
-      <div class="bg-surface rounded-xl p-6 border border-surface-light">
-        <h3 class="text-base font-medium text-slate-200 mb-4">弹幕类型分布</h3>
+      <div class="glass-card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-semibold text-slate-100">弹幕类型分布</h3>
+          <span class="text-xs text-slate-500 px-2 py-0.5 rounded-md bg-white/5">PIE</span>
+        </div>
         <PieChartComponent v-if="pieData.length" :data="pieData" />
         <div v-else class="h-[280px] flex items-center justify-center text-slate-500">暂无数据</div>
       </div>
     </div>
 
-    <div class="bg-surface rounded-xl p-6 border border-surface-light">
-      <h3 class="text-base font-medium text-slate-200 mb-4">视频弹幕排行</h3>
+    <div class="glass-card p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-semibold text-slate-100">视频弹幕排行</h3>
+        <span class="text-xs text-slate-500 px-2 py-0.5 rounded-md bg-white/5">RANK</span>
+      </div>
       <BarChartComponent v-if="barData.length" :data="barData" />
       <div v-else class="h-[280px] flex items-center justify-center text-slate-500">暂无数据</div>
     </div>

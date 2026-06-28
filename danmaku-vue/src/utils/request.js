@@ -26,7 +26,10 @@ request.interceptors.response.use(
     const res = response.data
     if (res.code !== undefined && res.code !== 0 && res.code !== 200) {
       ElMessage.error(res.message || '请求失败')
-      return Promise.reject(new Error(res.message || '请求失败'))
+      // 透传业务 code 到 Error 对象，方便业务侧按 code 路由处理
+      const err = new Error(res.message || '请求失败')
+      err.code = res.code
+      return Promise.reject(err)
     }
     return res.data !== undefined ? res.data : res
   },
@@ -46,6 +49,10 @@ request.interceptors.response.use(
       }
       const message = data?.message || `请求错误 (${status})`
       ElMessage.error(message)
+      const err = new Error(message)
+      err.code = data?.code
+      err.status = status
+      return Promise.reject(err)
     } else if (error.code === 'ECONNABORTED') {
       ElMessage.error('请求超时')
     } else {

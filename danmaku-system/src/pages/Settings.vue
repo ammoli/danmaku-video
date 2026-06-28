@@ -1,10 +1,13 @@
 <template>
   <div class="space-y-6">
-    <h1 class="text-2xl font-bold text-slate-100">系统设置</h1>
+    <div>
+      <h1 class="text-2xl font-bold text-slate-50 tracking-tight">系统设置</h1>
+      <p class="text-sm text-slate-500 mt-1">管理个人信息、密码与平台配置</p>
+    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-surface rounded-xl p-6 border border-surface-light">
-        <h2 class="text-lg font-semibold text-slate-200 mb-4">个人信息</h2>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="glass-card p-6">
+        <h2 class="text-lg font-semibold text-slate-100 mb-4">个人信息</h2>
         <div class="space-y-4">
           <Input label="用户名" v-model="profileForm.username" disabled />
           <Input label="昵称" v-model="profileForm.nickname" placeholder="请输入昵称" />
@@ -13,8 +16,8 @@
         </div>
       </div>
 
-      <div class="bg-surface rounded-xl p-6 border border-surface-light">
-        <h2 class="text-lg font-semibold text-slate-200 mb-4">修改密码</h2>
+      <div class="glass-card p-6">
+        <h2 class="text-lg font-semibold text-slate-100 mb-4">修改密码</h2>
         <div class="space-y-4">
           <Input label="当前密码" type="password" v-model="passwordForm.oldPassword" placeholder="请输入当前密码" />
           <Input label="新密码" type="password" v-model="passwordForm.newPassword" placeholder="请输入新密码" />
@@ -24,24 +27,24 @@
       </div>
     </div>
 
-    <div class="bg-surface rounded-xl p-6 border border-surface-light">
-      <h2 class="text-lg font-semibold text-slate-200 mb-4">系统配置</h2>
-      <div class="space-y-4">
-        <div class="flex items-center justify-between py-3 border-b border-surface-light">
+    <div class="glass-card p-6">
+      <h2 class="text-lg font-semibold text-slate-100 mb-4">系统配置</h2>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between py-3 border-b border-white/5">
           <div>
             <p class="text-sm text-slate-200">弹幕自动审核</p>
             <p class="text-xs text-slate-500">开启后，弹幕将自动通过审核</p>
           </div>
           <el-switch v-model="systemConfig.autoApproveDanmaku" />
         </div>
-        <div class="flex items-center justify-between py-3 border-b border-surface-light">
+        <div class="flex items-center justify-between py-3 border-b border-white/5">
           <div>
             <p class="text-sm text-slate-200">弹幕过滤</p>
             <p class="text-xs text-slate-500">开启后，将自动过滤敏感词弹幕</p>
           </div>
           <el-switch v-model="systemConfig.danmakuFilter" />
         </div>
-        <div class="flex items-center justify-between py-3 border-b border-surface-light">
+        <div class="flex items-center justify-between py-3 border-b border-white/5">
           <div>
             <p class="text-sm text-slate-200">视频自动审核</p>
             <p class="text-xs text-slate-500">开启后，视频将自动通过审核</p>
@@ -55,7 +58,7 @@
           </div>
           <el-switch v-model="systemConfig.allowRegister" />
         </div>
-        <el-button type="primary" @click="handleSaveConfig">保存配置</el-button>
+        <el-button type="primary" class="mt-2" @click="handleSaveConfig">保存配置</el-button>
       </div>
     </div>
   </div>

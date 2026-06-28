@@ -13,15 +13,15 @@
                 <h1 class="video-title">{{ video.title }}</h1>
                 <div class="video-stats">
                   <span class="stat-item">
-                    <span class="stat-icon">▶</span>
+                    <span class="stat-icon" v-html="IconPlay"></span>
                     {{ formatCount(video.viewCount || 0) }}播放
                   </span>
                   <span class="stat-item">
-                    <span class="stat-icon">💬</span>
+                    <span class="stat-icon" v-html="IconComment"></span>
                     {{ formatCount(video.danmakuCount || 0) }}弹幕
                   </span>
                   <span class="stat-item">
-                    <span class="stat-icon">📅</span>
+                    <span class="stat-icon" v-html="IconCalendar"></span>
                     {{ formatDate(video.createTime) }}
                   </span>
                 </div>
@@ -36,6 +36,7 @@
                 :video-id="video.id"
                 @timeupdate="handleTimeUpdate"
                 @loaded="handleVideoLoaded"
+                @report-danmaku="handleReportDanmaku"
               />
             </div>
           <div class="video-description">
@@ -44,18 +45,20 @@
 
             <div class="video-actions">
               <button class="action-item" :class="{ active: isLiked }" @click="handleLike">
-                <span class="action-icon">❤️{{ formatCount(video.likeCount || 0) }}</span>
-
+                <span class="action-icon" v-html="isLiked ? IconHeartFilled : IconHeartOutline"></span>
+                <span class="action-count">{{ formatCount(video.likeCount || 0) }}</span>
               </button>
               <button class="action-item" :class="{ active: isFavorited }" @click="handleFavorite">
-                <span class="action-icon">⭐{{ formatCount(video.favoriteCount || 0) }}</span>
+                <span class="action-icon" v-html="isFavorited ? IconStarFilled : IconStarOutline"></span>
+                <span class="action-count">{{ formatCount(video.favoriteCount || 0) }}</span>
               </button>
               <button class="action-item" @click="handleShare">
-                <span class="action-icon">📤 分享</span>
+                <span class="action-icon" v-html="IconShare"></span>
+                <span class="action-count">分享</span>
               </button>
               <button class="action-item" @click="handleReportVideo">
-                <span class="action-icon">🚨举报</span>
-
+                <span class="action-icon" v-html="IconWarning"></span>
+                <span class="action-count">举报</span>
               </button>
             </div>
 
@@ -114,11 +117,11 @@
                         :class="{ active: comment.isLiked }"
                         @click="handleLikeComment(comment)"
                       >
-                        <span class="action-icon">👍</span>
+                        <span class="action-icon" v-html="IconThumbUp"></span>
                         <span v-if="comment.likeCount > 0">{{ comment.likeCount }}</span>
                       </button>
                       <button class="comment-action-btn" @click="handleReplyComment(comment)">
-                        <span class="action-icon">💬</span>
+                        <span class="action-icon" v-html="IconComment"></span>
                         回复
                       </button>
                       <button
@@ -126,7 +129,7 @@
                         v-if="comment.userId !== userStore.userInfo?.id"
                         @click="handleReportComment(comment)"
                       >
-                        <span class="action-icon">🚨</span>
+                        <span class="action-icon" v-html="IconWarning"></span>
                         举报
                       </button>
                       <button
@@ -134,7 +137,7 @@
                         v-if="comment.userId === userStore.userInfo?.id"
                         @click="handleDeleteComment(comment)"
                       >
-                        <span class="action-icon">🗑️</span>
+                        <span class="action-icon" v-html="IconTrash"></span>
                         删除
                       </button>
                     </div>
@@ -177,11 +180,11 @@
                               :class="{ active: reply.isLiked }"
                               @click="handleLikeReply(reply)"
                             >
-                              <span class="action-icon">👍</span>
+                              <span class="action-icon" v-html="IconThumbUp"></span>
                               <span v-if="reply.likeCount > 0">{{ reply.likeCount }}</span>
                             </button>
                             <button class="comment-action-btn" @click="handleReplyToReply(comment, reply)">
-                              <span class="action-icon">💬</span>
+                              <span class="action-icon" v-html="IconComment"></span>
                               回复
                             </button>
                             <button
@@ -189,7 +192,7 @@
                               v-if="reply.userId !== userStore.userInfo?.id"
                               @click="handleReportReply(reply)"
                             >
-                              <span class="action-icon">🚨</span>
+                              <span class="action-icon" v-html="IconWarning"></span>
                               举报
                             </button>
                           </div>
@@ -201,7 +204,7 @@
               </div>
 
               <div class="empty-comments" v-else>
-                <div class="empty-icon">💬</div>
+                <div class="empty-icon" v-html="IconComment"></div>
                 <p class="empty-text">还没有评论，快来抢沙发吧~</p>
               </div>
             </div>
@@ -210,32 +213,59 @@
           <div class="video-right">
             <div class="creator-section">
               <div class="creator-card">
-                <div class="creator-left" @click="goToCreatorProfile" style="cursor: pointer;">
-                  <img v-if="video.avatar" :src="video.avatar" :alt="video.username" class="creator-avatar-large" />
-                  <div v-else class="creator-avatar-large">
-                    {{ (video.username || 'U').charAt(0) }}
+                <div class="creator-left" @click="goToCreatorProfile">
+                  <div class="creator-avatar-ring">
+                    <img v-if="video.avatar" :src="video.avatar" :alt="video.username" class="creator-avatar-large" />
+                    <div v-else class="creator-avatar-large creator-avatar-fallback">
+                      {{ (video.username || 'U').charAt(0) }}
+                    </div>
                   </div>
                 </div>
                 <div class="creator-details">
-                  <span class="creator-name-large" @click="goToCreatorProfile" style="cursor: pointer;">{{ video.username || '未知UP主' }}</span>
+                  <span class="creator-name-large" @click="goToCreatorProfile">{{ video.username || '未知UP主' }}</span>
                   <span class="creator-bio" v-if="video.bio">{{ video.bio }}</span>
                   <div class="creator-actions">
-                    <button class="follow-btn-large" v-if="!isFollowing && !isVideoOwner" @click="handleFollow">+ 关注</button>
-                    <button class="following-btn-large" v-else-if="isFollowing && !isVideoOwner" @click="handleFollow">已关注</button>
-                    <router-link v-if="!isVideoOwner" :to="messageRoute" class="message-btn-large">私信</router-link>
+                    <button class="follow-btn-large" v-if="!isFollowing && !isVideoOwner" @click="handleFollow">
+                      <svg class="action-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      关注
+                    </button>
+                    <button class="following-btn-large" v-else-if="isFollowing && !isVideoOwner" @click="handleFollow">
+                      <svg class="action-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      已关注
+                    </button>
+                    <router-link v-if="!isVideoOwner" :to="messageRoute" class="message-btn-large">
+                      <svg class="action-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                      私信
+                    </router-link>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="creator-danmaku-section">
-              <h3 class="section-title">全部弹幕 {{ sortedDanmakuList.length }}</h3>
+              <h3 class="section-title">
+                <span class="section-title-text">弹幕列表</span>
+                <span class="section-title-count">{{ sortedDanmakuList.length }}</span>
+              </h3>
               <div class="creator-danmaku-list" v-if="sortedDanmakuList.length > 0">
-                <div class="creator-danmaku-item" v-for="danmaku in sortedDanmakuList" :key="danmaku.id" @click="seekToDanmaku(danmaku)">
-                  <span class="danmaku-time">{{ formatDanmakuTime(danmaku.timePoint) }}</span>
-                  <span class="danmaku-text" :style="{ color: danmaku.color || '#FFFFFF' }">{{ danmaku.content }}</span>
-                  <span class="danmaku-user">{{ danmaku.username || '用户' + danmaku.userId }}</span>
+                <div class="danmaku-table">
+                  <div class="danmaku-table-head">
+                    <span class="col-time">时间</span>
+                    <span class="col-text">弹幕内容</span>
+                    <span class="col-user">发送时间</span>
+                  </div>
+                  <div class="danmaku-table-body">
+                    <div class="danmaku-table-row" v-for="danmaku in sortedDanmakuList" :key="danmaku.id" @click="seekToDanmaku(danmaku)">
+                      <span class="col-time">{{ formatDanmakuTime(danmaku.timePoint) }}</span>
+                      <span class="col-text">{{ danmaku.content }}</span>
+                      <span class="col-user">
+                        <span class="send-time-text">{{ formatDanmakuSendTime(danmaku.createTime) }}</span>
+                        <span class="report-btn" @click.stop="handleReportDanmaku(danmaku)" title="举报">举报</span>
+                      </span>
+                    </div>
+                  </div>
                 </div>
+                <div class="danmaku-history-btn" @click="loadHistoryDanmaku">查看历史弹幕</div>
               </div>
               <div class="empty-creator-danmaku" v-else>
                 <p>暂无弹幕</p>
@@ -254,15 +284,21 @@
                   <div class="other-video-cover">
                     <img v-if="item.coverUrl" :src="item.coverUrl" :alt="item.title" />
                     <div v-else class="cover-placeholder">
-                      <span class="play-icon">▶</span>
+                      <span class="play-icon" v-html="IconPlay"></span>
                     </div>
                     <div class="other-video-duration" v-if="item.duration">{{ item.duration }}</div>
                   </div>
                   <div class="other-video-info">
                     <h4 class="other-video-title">{{ item.title }}</h4>
                     <div class="other-video-stats">
-                      <span>{{ formatCount(item.viewCount || 0) }}播放</span>
-                      <span>📅 {{ formatDate(item.createTime) }}</span>
+                      <span class="other-video-stat">
+                        <span class="stat-icon" v-html="IconPlay"></span>
+                        {{ formatCount(item.viewCount || 0) }}播放
+                      </span>
+                      <span class="other-video-stat">
+                        <span class="stat-icon" v-html="IconCalendar"></span>
+                        {{ formatDate(item.createTime) }}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -279,6 +315,7 @@
 
       <ReportDialog v-model="showReportDialog" :target-id="videoReportTargetId" :target-type="3" @submitted="handleReportSubmitted" />
       <ReportDialog v-model="showCommentReportDialog" :target-id="reportTargetId" :target-type="reportTargetType" @submitted="handleReportSubmitted" />
+      <ReportDialog v-model="showDanmakuReportDialog" :target-id="danmakuReportTargetId" :target-type="1" @submitted="handleReportSubmitted" />
     </main>
   </div>
 </template>
@@ -300,6 +337,28 @@ import SideNav from '@/components/SideNav.vue'
 import AppHeader from '@/components/AppHeader.vue'
 import ReportDialog from '@/components/ReportDialog.vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+
+// ============================================================
+// SVG 图标常量（统一 currentColor，由 CSS color 控制主题适配）
+// 设计原则：统计图标用填充态，操作图标 outline/filled 双态切换
+// ============================================================
+
+// —— 统计区图标（播放/弹幕/日期）——
+const IconPlay = '<svg class="dy-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
+const IconComment = '<svg class="dy-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'
+const IconCalendar = '<svg class="dy-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10z"/></svg>'
+
+// —— 视频操作图标（点赞/收藏/分享/举报：outline 默认 + filled 激活）——
+const IconHeartOutline = '<svg class="dy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+const IconHeartFilled = '<svg class="dy-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+const IconStarOutline = '<svg class="dy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+const IconStarFilled = '<svg class="dy-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+const IconShare = '<svg class="dy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>'
+const IconWarning = '<svg class="dy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+
+// —— 评论/回复区图标（点赞/回复/举报/删除）——
+const IconThumbUp = '<svg class="dy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>'
+const IconTrash = '<svg class="dy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'
 
 const route = useRoute()
 const router = useRouter()
@@ -338,6 +397,8 @@ const showCommentReportDialog = ref(false)
 const reportTargetId = ref(null)
 const reportTargetType = ref(2)
 const otherVideos = ref([])
+const showDanmakuReportDialog = ref(false)
+const danmakuReportTargetId = ref(null)
 
 const isVideoOwner = computed(() => {
   return video.value && userStore.userInfo && video.value.userId === userStore.userInfo.id
@@ -380,6 +441,16 @@ const formatDanmakuTime = (timePoint) => {
   const m = Math.floor(sec / 60).toString().padStart(2, '0')
   const s = (sec % 60).toString().padStart(2, '0')
   return `${m}:${s}`
+}
+
+const formatDanmakuSendTime = (dateStr) => {
+  if (!dateStr) return ''
+  const date = new Date(dateStr)
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  const hh = String(date.getHours()).padStart(2, '0')
+  const mm = String(date.getMinutes()).padStart(2, '0')
+  return `${m}-${d} ${hh}:${mm}`
 }
 
 const formatCount = (count) => {
@@ -437,32 +508,10 @@ const loadVideo = async () => {
   }
 }
 
-const recordWatchHistory = () => {
-  if (!video.value?.id) return
+const recordWatchHistory = async () => {
+  if (!video.value?.id || !userStore.isLoggedIn) return
   try {
-    const stored = localStorage.getItem('watch_history')
-    let history = stored ? JSON.parse(stored) : []
-    history = history.filter(item => item.videoId !== video.value.id)
-    history.unshift({
-      videoId: video.value.id,
-      watchTime: new Date().toISOString(),
-      video: {
-        id: video.value.id,
-        title: video.value.title,
-        coverUrl: video.value.coverUrl,
-        videoUrl: video.value.videoUrl,
-        viewCount: video.value.viewCount,
-        danmakuCount: video.value.danmakuCount,
-        duration: video.value.duration,
-        username: video.value.username,
-        avatar: video.value.avatar,
-        userId: video.value.userId
-      }
-    })
-    if (history.length > 100) {
-      history = history.slice(0, 100)
-    }
-    localStorage.setItem('watch_history', JSON.stringify(history))
+    await videoApi.recordWatchHistory(video.value.id)
   } catch (e) {
     console.error('记录观看历史失败:', e)
   }
@@ -496,7 +545,7 @@ const loadOtherVideos = async () => {
 }
 
 const goToVideo = (id) => {
-  router.push(`/video/${id}`)
+  window.location.href = `/video/${id}`
 }
 
 watch(() => route.params.id, (newId, oldId) => {
@@ -528,6 +577,10 @@ const loadDanmaku = async () => {
   } catch {
     allDanmakuList.value = []
   }
+}
+
+const loadHistoryDanmaku = () => {
+  ElMessage.info('历史弹幕功能开发中')
 }
 
 const loadComments = async () => {
@@ -883,6 +936,12 @@ const handleReportReply = (reply) => {
   showCommentReportDialog.value = true
 }
 
+const handleReportDanmaku = (danmaku) => {
+  if (!requireAuth()) return
+  danmakuReportTargetId.value = danmaku.id
+  showDanmakuReportDialog.value = true
+}
+
 const handleReportVideo = () => {
   if (!requireAuth()) return
   if (!video.value?.id) {
@@ -896,6 +955,7 @@ const handleReportVideo = () => {
 const handleReportSubmitted = () => {
   showReportDialog.value = false
   showCommentReportDialog.value = false
+  showDanmakuReportDialog.value = false
 }
 
 onMounted(async () => {
@@ -922,9 +982,9 @@ onUnmounted(() => {
 }
 
 .main-content {
-  margin-left: 80px;
+  margin-left: var(--dy-sidebar-width);
   padding: 0 24px 24px;
-  max-width: calc(100vw - 80px);
+  max-width: calc(100vw - var(--dy-sidebar-width));
 }
 
 .video-layout {
@@ -945,7 +1005,7 @@ onUnmounted(() => {
 
 .video-player-wrapper {
   background: var(--dy-bg-secondary);
-  border-radius: 12px;
+  border-radius: var(--dy-radius-md);
   overflow: hidden;
   margin-bottom: 16px;
   aspect-ratio: 16 / 9;
@@ -953,27 +1013,32 @@ onUnmounted(() => {
 
 .video-actions {
   display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: var(--dy-space-3);
+  margin-bottom: var(--dy-space-5);
 }
 
 .action-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  /* gap: 4px; */
-  padding: 2px 6px;
+  gap: var(--dy-space-1);
+  padding: var(--dy-space-2) var(--dy-space-4);
   background: var(--dy-bg-secondary);
   border: none;
-  border-radius: 1px;
+  border-radius: var(--dy-radius-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
-  flex: 1;
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
+  color: var(--dy-text-secondary);
 }
 
 .action-item:hover {
   background: var(--dy-bg-hover);
-  transform: scale(1.02);
+  color: var(--dy-text-primary);
+}
+
+.action-item.active {
+  color: var(--dy-accent);
+  background: var(--dy-color-danger-bg);
 }
 
 .action-item.active .action-icon {
@@ -981,25 +1046,30 @@ onUnmounted(() => {
 }
 
 .action-icon {
-  font-size: 24px;
-  transition: transform 0.2s ease;
+  display: inline-flex;
+  transition: transform var(--dy-duration-fast) var(--dy-ease-standard);
+}
+
+.action-item .action-icon :deep(.dy-icon) {
+  width: 20px;
+  height: 20px;
 }
 
 .action-count {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--dy-text-primary);
+  font-size: var(--dy-text-md);
+  font-weight: var(--dy-font-medium);
+  color: inherit;
 }
 
 .action-label {
-  font-size: 12px;
+  font-size: var(--dy-text-sm);
   color: var(--dy-text-secondary);
 }
 
 .video-info-card {
-  background: var(--dy-bg-card);
-  border-radius: 16px;
-  padding: 2px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .video-header {
@@ -1028,7 +1098,13 @@ onUnmounted(() => {
 }
 
 .stat-icon {
-  font-size: 12px;
+  display: inline-flex;
+  color: var(--dy-text-muted);
+}
+
+.stat-icon :deep(.dy-icon) {
+  width: 14px;
+  height: 14px;
 }
 
 .video-creator {
@@ -1037,14 +1113,14 @@ onUnmounted(() => {
   gap: 12px;
   padding: 16px;
   background: var(--dy-bg-secondary);
-  border-radius: 12px;
+  border-radius: var(--dy-radius-md);
   margin-bottom: 16px;
 }
 
 .creator-avatar {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, var(--dy-accent) 0%, var(--dy-accent-secondary) 100%);
+  background: var(--dy-accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1089,7 +1165,7 @@ onUnmounted(() => {
   padding: 8px 20px;
   background: var(--dy-accent);
   border: none;
-  border-radius: 20px;
+  border-radius: var(--dy-radius-sm);
   color: white;
   font-size: 14px;
   font-weight: 500;
@@ -1098,14 +1174,14 @@ onUnmounted(() => {
 }
 
 .follow-btn:hover {
-  background: #e6264d;
+  background: var(--dy-accent-hover);
 }
 
 .following-btn {
   padding: 8px 20px;
   background: var(--dy-bg-hover);
   border: 1px solid var(--dy-border);
-  border-radius: 20px;
+  border-radius: var(--dy-radius-sm);
   color: var(--dy-text-secondary);
   font-size: 14px;
   cursor: pointer;
@@ -1151,7 +1227,7 @@ onUnmounted(() => {
   padding: 12px 16px;
   background: var(--dy-bg-secondary);
   border: 1px solid var(--dy-border);
-  border-radius: 24px;
+  border-radius: var(--dy-radius-sm);
   color: var(--dy-text-primary);
   font-size: 14px;
   outline: none;
@@ -1171,7 +1247,7 @@ onUnmounted(() => {
   padding: 12px 24px;
   background: var(--dy-accent);
   border: none;
-  border-radius: 24px;
+  border-radius: var(--dy-radius-sm);
   color: white;
   font-size: 14px;
   font-weight: 500;
@@ -1180,7 +1256,7 @@ onUnmounted(() => {
 }
 
 .send-btn:hover:not(:disabled) {
-  background: #e6264d;
+  background: var(--dy-accent-hover);
 }
 
 .send-btn:disabled {
@@ -1217,7 +1293,7 @@ onUnmounted(() => {
 .comment-avatar {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, var(--dy-accent) 0%, var(--dy-accent-secondary) 100%);
+  background: var(--dy-accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1318,22 +1394,27 @@ onUnmounted(() => {
 }
 
 .comment-action-btn.delete:hover {
-  color: #ff4d4f;
+  color: var(--dy-color-danger);
 }
 
 .comment-action-btn.report:hover {
-  color: #ff9800;
+  color: var(--dy-color-warning);
 }
 
 .comment-action-btn .action-icon {
-  font-size: 14px;
+  display: inline-flex;
+}
+
+.comment-action-btn .action-icon :deep(.dy-icon) {
+  width: 14px;
+  height: 14px;
 }
 
 .reply-input-area {
   margin-top: 12px;
   padding: 12px;
   background: var(--dy-bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--dy-radius-sm);
 }
 
 .reply-actions {
@@ -1360,7 +1441,7 @@ onUnmounted(() => {
 .reply-avatar {
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, var(--dy-accent) 0%, var(--dy-accent-secondary) 100%);
+  background: var(--dy-accent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1432,8 +1513,14 @@ onUnmounted(() => {
 }
 
 .empty-icon {
-  font-size: 48px;
-  margin-bottom: 16px;
+  display: inline-flex;
+  color: var(--dy-text-muted);
+  margin-bottom: var(--dy-space-4);
+}
+
+.empty-icon :deep(.dy-icon) {
+  width: 48px;
+  height: 48px;
   opacity: 0.5;
 }
 
@@ -1450,58 +1537,147 @@ onUnmounted(() => {
 
 .creator-section {
   background: var(--dy-bg-card);
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border-radius: var(--dy-radius-lg);
+  padding: 0;
+  margin-bottom: var(--dy-space-5);
+  box-shadow: var(--dy-shadow-sm);
+  border: 1px solid var(--dy-border);
+  overflow: hidden;
+  transition: box-shadow var(--dy-duration-normal) var(--dy-ease-standard);
+}
+
+.creator-section:hover {
+  box-shadow: var(--dy-shadow-md);
 }
 
 .creator-danmaku-section {
   background: var(--dy-bg-card);
-  border-radius: 16px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border-radius: var(--dy-radius-md);
+  padding: var(--dy-space-5);
+  margin-bottom: var(--dy-space-5);
+  box-shadow: none;
+  border: 1px solid var(--dy-border);
 }
 
 .creator-danmaku-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  max-height: 200px;
+  gap: 12px;
+  max-height: 480px;
   overflow-y: auto;
 }
 
-.creator-danmaku-item {
+.danmaku-table {
   display: flex;
-  gap: 8px;
-  padding: 6px 10px;
-  background: var(--dy-bg-secondary);
-  border-radius: 8px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: background 0.2s;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--dy-text-primary);
 }
 
-.creator-danmaku-item:hover {
+.danmaku-table-head,
+.danmaku-table-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 110px;
+  align-items: center;
+  padding: 10px 12px;
+  gap: 12px;
+}
+
+.danmaku-table-head {
+  font-weight: 600;
+  color: var(--dy-text-secondary);
+  border-bottom: 1px solid var(--dy-border);
+  font-size: 12px;
+}
+
+.danmaku-table-head .col-user {
+  text-align: right;
+}
+
+.danmaku-table-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.danmaku-table-row {
+  border-bottom: 1px solid var(--dy-border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.danmaku-table-row:hover {
   background: var(--dy-bg-hover);
 }
 
-.creator-danmaku-item .danmaku-time {
-  flex-shrink: 0;
+.danmaku-table-row:last-child {
+  border-bottom: none;
+}
+
+.danmaku-table-row .col-time {
   color: var(--dy-text-secondary);
-  font-family: monospace;
-  min-width: 36px;
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+  font-size: 12px;
 }
 
-.creator-danmaku-item .danmaku-text {
-  flex: 1;
-  line-height: 1.4;
+.danmaku-table-row .col-text {
+  color: var(--dy-text-primary);
   word-break: break-word;
+  line-height: 1.5;
 }
 
-.creator-danmaku-item .danmaku-user {
-  flex-shrink: 0;
-  color: var(--dy-text-muted);
-  font-size: 11px;
+.danmaku-table-row .col-user {
+  text-align: right;
+  font-size: 12px;
+  color: var(--dy-text-secondary);
+  position: relative;
+}
+
+.danmaku-table-row .col-user .send-time-text {
+  display: inline-block;
+}
+
+.danmaku-table-row .col-user .report-btn {
+  display: none;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--dy-text-secondary);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.2s;
+  border: 1px solid var(--dy-border);
+}
+
+.danmaku-table-row:hover .col-user .send-time-text {
+  display: none;
+}
+
+.danmaku-table-row:hover .col-user .report-btn {
+  display: inline-block;
+}
+
+.danmaku-table-row .col-user .report-btn:hover {
+  color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.08);
+  border-color: #ff4d4f;
+}
+
+.danmaku-history-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+  background: var(--dy-bg-secondary);
+  color: var(--dy-text-secondary);
+  font-size: 13px;
+  border-radius: var(--dy-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.danmaku-history-btn:hover {
+  background: var(--dy-bg-hover);
+  color: var(--dy-text-primary);
 }
 
 .empty-creator-danmaku {
@@ -1522,55 +1698,77 @@ onUnmounted(() => {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 16px;
+  gap: var(--dy-space-4);
+  padding: var(--dy-space-5) var(--dy-space-5) var(--dy-space-4);
 }
 
 .creator-left {
   flex-shrink: 0;
+  cursor: pointer;
+}
+
+.creator-avatar-ring {
+  position: relative;
+  padding: 3px;
+  border-radius: var(--dy-radius-full);
+  background: linear-gradient(135deg, var(--dy-accent), var(--dy-accent-secondary));
+  transition: transform var(--dy-duration-slow) var(--dy-ease-emphasized);
+}
+
+.creator-left:hover .creator-avatar-ring {
+  transform: scale(1.08);
 }
 
 .creator-avatar-large {
-  width: 72px;
-  height: 72px;
-  background: linear-gradient(135deg, var(--dy-accent) 0%, var(--dy-accent-secondary) 100%);
-  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--dy-radius-full);
+  object-fit: cover;
+  display: block;
+  border: 2px solid var(--dy-bg-card);
+}
+
+.creator-avatar-fallback {
+  background: var(--dy-accent);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
-  font-weight: bold;
+  font-size: var(--dy-text-3xl);
+  font-weight: var(--dy-font-bold);
   color: white;
+  border: 2px solid var(--dy-bg-card);
 }
 
 .creator-details {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--dy-space-1);
+  flex: 1;
+  min-width: 0;
 }
 
 .creator-name-large {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--dy-text-lg);
+  font-weight: var(--dy-font-semibold);
   color: var(--dy-text-primary);
-  transition: color 0.2s ease;
+  cursor: pointer;
+  transition: color var(--dy-duration-fast) var(--dy-ease-standard);
+  line-height: 1.4;
 }
 
 .creator-name-large:hover {
   color: var(--dy-accent);
 }
 
-.creator-left:hover .creator-avatar-large {
-  transform: scale(1.05);
-}
-
 .creator-bio {
-  font-size: 13px;
+  font-size: var(--dy-text-sm);
   color: var(--dy-text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  line-height: 1.5;
 }
 
 .creator-tag {
@@ -1582,62 +1780,93 @@ onUnmounted(() => {
 }
 
 .follow-btn-large {
-  width: 100%;
-  padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 20px;
   background: var(--dy-accent);
   border: none;
-  border-radius: 20px;
+  border-radius: var(--dy-radius-full);
   color: white;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--dy-text-md);
+  font-weight: var(--dy-font-medium);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
+  box-shadow: var(--dy-shadow-accent);
 }
 
 .follow-btn-large:hover {
-  background: #e6264d;
+  background: var(--dy-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(254, 44, 85, 0.4);
+}
+
+.follow-btn-large:active {
+  transform: translateY(0);
 }
 
 .following-btn-large {
-  padding: 10px 20px;
-  background: var(--dy-bg-hover);
-  border: 1px solid var(--dy-border);
-  border-radius: 20px;
-  color: var(--dy-text-secondary);
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 20px;
+  background: transparent;
+  border: 1.5px solid var(--dy-accent);
+  border-radius: var(--dy-radius-full);
+  color: var(--dy-accent);
+  font-size: var(--dy-text-md);
+  font-weight: var(--dy-font-medium);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
 }
 
 .following-btn-large:hover {
-  border-color: var(--dy-accent);
-  color: var(--dy-accent);
+  background: rgba(254, 44, 85, 0.08);
+  border-color: var(--dy-accent-hover);
+  color: var(--dy-accent-hover);
 }
 
 .creator-actions {
   display: flex;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--dy-space-2);
+  margin-top: var(--dy-space-2);
 }
 
 .message-btn-large {
-  padding: 10px 20px;
-  background: var(--dy-accent);
-  border-radius: 20px;
-  color: white;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 20px;
+  background: transparent;
+  border: 1.5px solid var(--dy-border-strong);
+  border-radius: var(--dy-radius-full);
+  color: var(--dy-text-secondary);
+  font-size: var(--dy-text-md);
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
 }
 
 .message-btn-large:hover {
-  background: #e6264d;
+  border-color: var(--dy-accent);
+  color: var(--dy-accent);
+  background: rgba(254, 44, 85, 0.05);
+}
+
+.action-icon-sm {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .other-videos-section {
   background: var(--dy-bg-card);
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: var(--dy-radius-md);
+  padding: var(--dy-space-5);
+  box-shadow: none;
+  border: 1px solid var(--dy-border);
 }
 
 .other-videos-list {
@@ -1652,7 +1881,7 @@ onUnmounted(() => {
   cursor: pointer;
   transition: all 0.2s ease;
   padding: 8px;
-  border-radius: 8px;
+  border-radius: var(--dy-radius-sm);
 }
 
 .other-video-item:hover {
@@ -1664,7 +1893,7 @@ onUnmounted(() => {
   width: 120px;
   height: 68px;
   background: var(--dy-bg-secondary);
-  border-radius: 8px;
+  border-radius: var(--dy-radius-sm);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -1685,8 +1914,13 @@ onUnmounted(() => {
 }
 
 .play-icon {
-  font-size: 20px;
+  display: inline-flex;
   color: var(--dy-text-muted);
+}
+
+.play-icon :deep(.dy-icon) {
+  width: 20px;
+  height: 20px;
   opacity: 0.5;
 }
 
@@ -1722,8 +1956,21 @@ onUnmounted(() => {
 }
 
 .other-video-stats {
-  font-size: 12px;
+  display: flex;
+  gap: var(--dy-space-3);
+  font-size: var(--dy-text-sm);
   color: var(--dy-text-secondary);
+}
+
+.other-video-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dy-space-1);
+}
+
+.other-video-stats .stat-icon :deep(.dy-icon) {
+  width: 12px;
+  height: 12px;
 }
 
 .empty-other-videos {

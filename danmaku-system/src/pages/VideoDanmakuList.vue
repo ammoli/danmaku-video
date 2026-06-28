@@ -1,28 +1,28 @@
 <template>
-  <div class="max-w-6xl mx-auto">
-    <div class="flex items-center gap-4 mb-6">
+  <div class="max-w-6xl mx-auto space-y-6">
+    <div class="flex items-center gap-4">
       <el-button @click="$router.push('/danmaku')">
         <el-icon><ArrowLeft /></el-icon>
         返回
       </el-button>
       <div>
-        <h1 class="text-2xl font-bold text-slate-100">
+        <h1 class="text-2xl font-bold text-slate-50 tracking-tight">
           弹幕列表
           <span v-if="video" class="text-base font-normal text-slate-400 ml-2">- {{ video.title }}</span>
         </h1>
-        <p class="text-sm text-slate-400 mt-1">共 {{ total }} 条弹幕</p>
+        <p class="text-sm text-slate-500 mt-1">共 {{ total }} 条弹幕</p>
       </div>
     </div>
 
-    <div class="flex gap-4 mb-4">
-      <div class="relative flex-1">
-        <el-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" :size="16"><Search /></el-icon>
+    <div class="flex gap-3 flex-wrap">
+      <div class="relative flex-1 min-w-[280px]">
+        <el-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" :size="16"><Search /></el-icon>
         <input
           type="text"
           placeholder="搜索弹幕内容..."
           v-model="searchContent"
           @keydown.enter="page = 1; loadDanmaku()"
-          class="w-full pl-10 pr-4 py-2.5 bg-surface border border-surface-light rounded-lg text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-primary/50 transition-all"
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none transition-all duration-200 page-search-input"
         />
       </div>
       <el-button @click="page = 1; loadDanmaku()">
@@ -31,7 +31,7 @@
       </el-button>
     </div>
 
-    <div class="bg-surface rounded-xl border border-surface-light overflow-hidden">
+    <div class="glass-card overflow-hidden">
       <el-table :data="danmakuList" v-loading="loading" style="width: 100%">
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column label="内容" min-width="200">

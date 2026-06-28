@@ -1,14 +1,17 @@
 <template>
   <div class="space-y-6">
-    <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold text-slate-100">角色管理</h1>
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-50 tracking-tight">角色管理</h1>
+        <p class="text-sm text-slate-500 mt-1">创建角色、配置权限与分配</p>
+      </div>
       <el-button type="primary" @click="openCreateModal">
         <el-icon><Plus /></el-icon>
         创建角色
       </el-button>
     </div>
 
-    <div class="bg-surface rounded-xl border border-surface-light overflow-hidden">
+    <div class="glass-card overflow-hidden">
       <el-table :data="roles" v-loading="loading" style="width: 100%">
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column prop="name" label="角色名称" min-width="150">

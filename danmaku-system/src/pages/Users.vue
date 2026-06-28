@@ -1,8 +1,11 @@
 <template>
-  <div>
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-bold text-slate-100">用户管理</h1>
-      <div class="flex items-center gap-4">
+  <div class="space-y-6">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-50 tracking-tight">用户管理</h1>
+        <p class="text-sm text-slate-500 mt-1">管理平台用户、分配角色与状态</p>
+      </div>
+      <div class="flex items-center gap-3">
         <el-select v-model="filterRole" @change="page = 1; fetchUsers()" style="width: 120px" placeholder="角色筛选">
           <el-option label="全部" :value="null" />
           <el-option label="普通用户" :value="0" />
@@ -17,7 +20,7 @@
       </div>
     </div>
 
-    <div class="bg-surface rounded-xl border border-surface-light overflow-hidden">
+    <div class="glass-card overflow-hidden">
       <el-table :data="users" v-loading="loading" style="width: 100%">
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column label="用户" min-width="200">

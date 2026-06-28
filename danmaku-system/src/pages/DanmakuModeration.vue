@@ -1,37 +1,44 @@
 <template>
-  <div class="flex gap-6 h-[calc(100vh-8rem)]">
-    <div class="w-80 flex-shrink-0 flex flex-col bg-surface rounded-xl border border-surface-light overflow-hidden">
-      <div class="p-4 border-b border-surface-light">
-        <h2 class="text-lg font-semibold text-slate-100 flex items-center gap-2">
-          <el-icon class="text-primary" :size="20"><VideoCamera /></el-icon>
+  <div class="flex gap-5 h-[calc(100vh-8rem)]">
+    <div class="w-80 flex-shrink-0 flex flex-col glass-card overflow-hidden">
+      <div class="p-4 border-b border-white/5">
+        <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+          <el-icon class="text-primary" :size="18"><VideoCamera /></el-icon>
           视频列表
         </h2>
-        <p class="text-xs text-slate-400 mt-1">共 {{ videoTotal }} 个视频</p>
+        <p class="text-xs text-slate-500 mt-1">共 {{ videoTotal }} 个视频</p>
       </div>
 
-      <div class="p-3 border-b border-surface-light">
+      <div class="p-3 border-b border-white/5">
         <div class="relative">
-          <el-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" :size="16"><Search /></el-icon>
+          <el-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" :size="16"><Search /></el-icon>
           <input
             type="text"
             placeholder="搜索视频ID或标题..."
             v-model="videoSearchTerm"
             @keydown.enter="videoPage = 1; loadVideos()"
-            class="w-full pl-10 pr-4 py-2 bg-surface-light/50 border border-surface-light rounded-lg text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-primary/50 transition-all"
+            class="w-full pl-10 pr-4 py-2 rounded-xl text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none transition-all duration-200 page-search-input"
           />
         </div>
       </div>
 
       <div class="flex-1 overflow-y-auto">
-        <div v-if="videoList.length === 0" class="p-4 text-center text-slate-400">暂无视频</div>
-        <div v-else class="divide-y divide-surface-light">
+        <div v-if="videoList.length === 0" class="p-4 text-center text-slate-500">暂无视频</div>
+        <div v-else class="divide-y divide-white/5">
           <button
             v-for="video in videoList"
             :key="video.id"
             @click="handleSelectVideo(video.id)"
-            class="w-full p-3 text-left hover:bg-surface-light/50 transition-colors"
-            :class="selectedVideoId === video.id ? 'bg-primary/10 border-l-4 border-l-primary' : ''"
+            class="w-full p-3 text-left transition-all duration-200 relative"
+            :class="selectedVideoId === video.id
+              ? 'bg-primary/10'
+              : 'hover:bg-white/5'"
           >
+            <span
+              v-if="selectedVideoId === video.id"
+              class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-12 rounded-r-full bg-primary"
+              style="box-shadow: 0 0 8px rgba(139, 92, 246, 0.6);"
+            />
             <div class="flex items-start gap-3">
               <div class="w-20 h-12 flex-shrink-0 rounded overflow-hidden bg-surface-light">
                 <img v-if="video.coverUrl" :src="video.coverUrl" :alt="video.title" class="w-full h-full object-cover" />
@@ -50,8 +57,8 @@
         </div>
       </div>
 
-      <div v-if="videoTotal > videoPageSize" class="p-3 border-t border-surface-light flex items-center justify-between">
-        <p class="text-xs text-slate-400">{{ videoPage }}/{{ videoTotalPages }}</p>
+      <div v-if="videoTotal > videoPageSize" class="p-3 border-t border-white/5 flex items-center justify-between">
+        <p class="text-xs text-slate-500">{{ videoPage }}/{{ videoTotalPages }}</p>
         <div class="flex items-center gap-2">
           <el-button text size="small" :disabled="videoPage <= 1" @click="videoPage--; loadVideos()">
             <el-icon><ArrowLeft /></el-icon>
@@ -66,25 +73,25 @@
     <div class="flex-1 flex flex-col min-w-0">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h1 class="text-2xl font-bold text-slate-100">
+          <h1 class="text-2xl font-bold text-slate-50 tracking-tight">
             弹幕审核
             <span v-if="selectedVideoId" class="text-base font-normal text-slate-400 ml-2">
               - 视频 #{{ selectedVideoId }}
             </span>
           </h1>
-          <p class="text-sm text-slate-400 mt-1">共 {{ total }} 条弹幕</p>
+          <p class="text-sm text-slate-500 mt-1">共 {{ total }} 条弹幕</p>
         </div>
       </div>
 
-      <div class="flex gap-4 mb-4">
-        <div class="relative flex-1">
-          <el-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" :size="16"><Search /></el-icon>
+      <div class="flex gap-3 mb-4 flex-wrap">
+        <div class="relative flex-1 min-w-[280px]">
+          <el-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" :size="16"><Search /></el-icon>
           <input
             type="text"
             placeholder="搜索弹幕内容..."
             v-model="searchContent"
             @keydown.enter="page = 1; loadDanmaku()"
-            class="w-full pl-10 pr-4 py-2.5 bg-surface border border-surface-light rounded-lg text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-primary/50 transition-all"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none transition-all duration-200 page-search-input"
           />
         </div>
         <el-button @click="page = 1; loadDanmaku()">
@@ -93,7 +100,7 @@
         </el-button>
       </div>
 
-      <div class="flex-1 bg-surface rounded-xl border border-surface-light overflow-hidden flex flex-col min-h-0">
+      <div class="flex-1 glass-card overflow-hidden flex flex-col min-h-0">
         <div class="overflow-auto flex-1 min-h-0">
           <el-table :data="danmakuList" v-loading="loading" style="width: 100%">
             <el-table-column prop="id" label="ID" width="70" />
@@ -131,7 +138,7 @@
           </el-table>
         </div>
 
-        <div v-if="total > 0" class="px-4 py-3 border-t border-surface-light flex items-center justify-between mt-auto">
+        <div v-if="total > 0" class="px-4 py-3 border-t border-white/5 flex items-center justify-between mt-auto">
           <p class="text-sm text-slate-400">第 {{ page }}/{{ danmakuTotalPages }} 页，共 {{ total }} 条</p>
           <div class="flex items-center gap-2">
             <el-button size="small" :disabled="page <= 1" @click="page--; loadDanmaku()">

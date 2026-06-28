@@ -12,7 +12,7 @@
           <div v-else class="avatar-placeholder">
             {{ userStore.username?.charAt(0) || 'U' }}
           </div>
-          <span v-if="userStore.isCreator" class="creator-badge" title="认证创作者">✓</span>
+          <span v-if="userStore.isCreator" class="creator-badge" title="认证创作者"><Icon name="check" :size="11" /></span>
         </div>
         <div class="user-details">
           <div class="user-top">
@@ -40,27 +40,27 @@
 
     <div class="quick-actions">
       <div class="action-card" @click="$router.push('/creator/upload')">
-        <span class="action-icon">📤</span>
+        <Icon name="upload" :size="24" class="action-icon" />
         <span class="action-label">投稿</span>
       </div>
       <div class="action-card" @click="$router.push('/creator/works-manage')">
-        <span class="action-icon">📋</span>
+        <Icon name="clipboard" :size="24" class="action-icon" />
         <span class="action-label">作品管理</span>
       </div>
       <div class="action-card" @click="$router.push('/creator/overview')">
-        <span class="action-icon">📊</span>
+        <Icon name="chart" :size="24" class="action-icon" />
         <span class="action-label">数据概览</span>
       </div>
       <div class="action-card" @click="$router.push('/creator/comments')">
-        <span class="action-icon">💬</span>
+        <Icon name="chat" :size="24" class="action-icon" />
         <span class="action-label">评论管理</span>
       </div>
       <div class="action-card" @click="$router.push('/creator/danmaku')">
-        <span class="action-icon">🎯</span>
+        <Icon name="target" :size="24" class="action-icon" />
         <span class="action-label">弹幕管理</span>
       </div>
       <div class="action-card" @click="$router.push('/creator/messages')">
-        <span class="action-icon">✉️</span>
+        <Icon name="mail" :size="24" class="action-icon" />
         <span class="action-label">私信管理</span>
       </div>
     </div>
@@ -157,7 +157,7 @@
     <div class="announcement-section" v-if="announcements.length > 0">
       <div class="section-header">
         <div class="section-left">
-          <h3 class="section-title">📢 平台公告</h3>
+          <h3 class="section-title"><Icon name="megaphone" :size="18" class="title-icon" /> 平台公告</h3>
         </div>
       </div>
       <div class="announcement-list">
@@ -174,44 +174,88 @@
       </div>
     </div>
 
-    <div class="recent-works-section">
-      <div class="section-header">
-        <div class="section-left">
-          <h3 class="section-title">近期作品</h3>
-          <span class="section-desc">最近发布的视频</span>
-        </div>
-        <span class="more-link" @click="$router.push('/creator/works-manage')">管理作品 →</span>
-      </div>
-      <div v-if="worksLoading" class="works-grid loading-grid">
-        <div class="work-card skeleton" v-for="i in 4" :key="i">
-          <div class="skeleton-cover"></div>
-          <div class="skeleton-text"></div>
-          <div class="skeleton-text short"></div>
-        </div>
-      </div>
-      <div v-else-if="recentWorks.length === 0" class="works-empty">
-        <div class="empty-icon">📹</div>
-        <div class="empty-text">暂无作品，快去投稿吧</div>
-        <button class="empty-btn" @click="$router.push('/creator/upload')">立即投稿</button>
-      </div>
-      <div v-else class="works-grid">
-        <div
-          class="work-card"
-          v-for="work in recentWorks"
-          :key="work.id"
-          @click="$router.push(`/video/${work.id}`)"
-        >
-          <div class="work-cover">
-            <img v-if="work.coverUrl" :src="work.coverUrl" alt="cover" />
-            <div v-else class="cover-placeholder">📹</div>
-            <span class="work-duration" v-if="work.duration">{{ work.duration }}</span>
+    <div class="dual-works-row">
+      <div class="recent-works-section pending-section">
+        <div class="section-header">
+          <div class="section-left">
+            <h3 class="section-title">待审核视频</h3>
+            <span class="section-desc">提交后等待平台审核</span>
           </div>
-          <div class="work-info">
-            <div class="work-title">{{ work.title }}</div>
-            <div class="work-stats">
-              <span>▶ {{ formatCount(work.viewCount) }}</span>
-              <span>💬 {{ formatCount(work.commentCount) }}</span>
-              <span>{{ formatTime(work.createTime) }}</span>
+          <span class="more-link" @click="$router.push('/creator/works-manage')">查看全部 →</span>
+        </div>
+        <div v-if="pendingLoading" class="works-grid loading-grid">
+          <div class="work-card skeleton" v-for="i in 2" :key="i">
+            <div class="skeleton-cover"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+        <div v-else-if="pendingWorks.length === 0" class="works-empty">
+          <Icon name="check" :size="40" class="empty-icon" />
+          <div class="empty-text">无待审核视频</div>
+        </div>
+        <div v-else class="works-grid">
+          <div
+            class="work-card pending"
+            v-for="work in pendingWorks"
+            :key="work.id"
+            @click="$router.push('/creator/works-manage')"
+          >
+            <div class="work-cover">
+              <img v-if="work.coverUrl" :src="work.coverUrl" alt="cover" />
+              <div v-else class="cover-placeholder"><Icon name="video" :size="32" /></div>
+              <span class="work-duration" v-if="work.duration">{{ work.duration }}</span>
+              <span class="pending-badge">待审核</span>
+            </div>
+            <div class="work-info">
+              <div class="work-title">{{ work.title }}</div>
+              <div class="work-stats">
+                <span class="pending-stat"><Icon name="clock" :size="12" /> {{ formatTime(work.createTime) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="recent-works-section">
+        <div class="section-header">
+          <div class="section-left">
+            <h3 class="section-title">近期作品</h3>
+            <span class="section-desc">最近发布的视频</span>
+          </div>
+          <span class="more-link" @click="$router.push('/creator/works-manage')">管理作品 →</span>
+        </div>
+        <div v-if="publishedLoading" class="works-grid loading-grid">
+          <div class="work-card skeleton" v-for="i in 4" :key="i">
+            <div class="skeleton-cover"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
+        <div v-else-if="publishedWorks.length === 0" class="works-empty">
+          <Icon name="video" :size="40" class="empty-icon" />
+          <div class="empty-text">暂无作品，快去投稿吧</div>
+          <button class="empty-btn" @click="$router.push('/creator/upload')">立即投稿</button>
+        </div>
+        <div v-else class="works-grid">
+          <div
+            class="work-card"
+            v-for="work in publishedWorks"
+            :key="work.id"
+            @click="$router.push(`/video/${work.id}`)"
+          >
+            <div class="work-cover">
+              <img v-if="work.coverUrl" :src="work.coverUrl" alt="cover" />
+              <div v-else class="cover-placeholder"><Icon name="video" :size="32" /></div>
+              <span class="work-duration" v-if="work.duration">{{ work.duration }}</span>
+            </div>
+            <div class="work-info">
+              <div class="work-title">{{ work.title }}</div>
+              <div class="work-stats">
+                <span class="work-stat"><Icon name="play" :size="14" /> {{ formatCount(work.viewCount) }}</span>
+                <span class="work-stat"><Icon name="chat" :size="14" /> {{ formatCount(work.commentCount) }}</span>
+                <span>{{ formatTime(work.createTime) }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -223,7 +267,7 @@
       <div class="interact-grid">
         <div class="interact-card">
           <div class="interact-header">
-            <span class="interact-icon">💬</span>
+            <Icon name="chat" :size="16" class="interact-icon" />
             <span>作品评论区</span>
             <span v-if="recentComments.length > 0" class="interact-count">{{ recentComments.length }}</span>
           </div>
@@ -247,7 +291,7 @@
         </div>
         <div class="interact-card">
           <div class="interact-header">
-            <span class="interact-icon">✉️</span>
+            <Icon name="mail" :size="16" class="interact-icon" />
             <span>私信消息</span>
             <span v-if="recentMessages.length > 0" class="interact-count">{{ recentMessages.length }}</span>
           </div>
@@ -283,6 +327,7 @@ import { commentApi } from '@/services/commentApi'
 import { messageApi } from '@/services/messageApi'
 import { videoApi } from '@/services/videoApi'
 import { announcementApi } from '@/services/announcementApi'
+import Icon from '@/components/Icon.vue'
 import { notificationApi } from '@/services/notificationApi'
 
 const router = useRouter()
@@ -293,7 +338,8 @@ const fansCount = ref(0)
 const likesCount = ref(0)
 
 const dataLoading = ref(true)
-const worksLoading = ref(true)
+const pendingLoading = ref(true)
+const publishedLoading = ref(true)
 const commentsLoading = ref(true)
 const messagesLoading = ref(true)
 
@@ -313,7 +359,8 @@ const stats = ref({
 
 const recentComments = ref([])
 const recentMessages = ref([])
-const recentWorks = ref([])
+const pendingWorks = ref([])
+const publishedWorks = ref([])
 const announcements = ref([])
 
 const formatCount = (count) => {
@@ -348,22 +395,24 @@ onMounted(async () => {
     dataLoading.value = true
     const res = await creatorApi.getDataOverview()
     if (res) {
+      // 后端 CreatorStatsController.getDataOverview() 返回 { overview: {...} }
+      const ov = res.overview || res
       stats.value = {
-        playCount: res.totalViews || 0,
-        likeCount: res.totalLikes || 0,
-        favCount: res.totalFavorites || 0,
-        commentCount: res.totalComments || 0,
-        danmakuCount: res.totalDanmaku || 0,
-        videoCount: res.totalVideos || 0,
-        playTrend: res.viewTrend || 0,
-        likeTrend: res.likeTrend || 0,
-        favTrend: res.favTrend || 0,
-        commentTrend: res.commentTrend || 0,
-        danmakuTrend: res.danmakuTrend || 0
+        playCount: ov.totalViews || 0,
+        likeCount: ov.totalLikes || 0,
+        favCount: ov.totalFavorites || 0,
+        commentCount: ov.totalComments || 0,
+        danmakuCount: ov.totalDanmaku ?? ov.totalDanmus ?? 0,
+        videoCount: ov.totalVideos || 0,
+        playTrend: ov.viewTrend || 0,
+        likeTrend: ov.likeTrend || 0,
+        favTrend: ov.favTrend || 0,
+        commentTrend: ov.commentTrend || 0,
+        danmakuTrend: ov.danmakuTrend || 0
       }
-      followCount.value = res.followCount || 0
-      fansCount.value = res.fansCount || 0
-      likesCount.value = res.totalLikes || 0
+      followCount.value = ov.followCount ?? ov.totalFollows ?? 0
+      fansCount.value = ov.fansCount ?? ov.totalFans ?? 0
+      likesCount.value = ov.totalLikes || 0
     }
   } catch (e) {
     console.error('加载创作者概览失败', e)
@@ -391,20 +440,30 @@ onMounted(async () => {
     messagesLoading.value = false
   }
 
-  try {
-    worksLoading.value = true
-    const worksRes = await videoApi.getMyVideos({ page: 1, size: 4 })
-    if (Array.isArray(worksRes)) {
-      recentWorks.value = worksRes
-    } else if (worksRes?.records) {
-      recentWorks.value = worksRes.records
-    } else if (worksRes?.list) {
-      recentWorks.value = worksRes.list
+  // 并行加载待审核和已发布视频
+  const fetchVideoLists = async () => {
+    const [pendingRes, publishedRes] = await Promise.all([
+      videoApi.getMyVideos({ page: 1, size: 20 }).catch(() => null),
+      videoApi.getMyVideos({ page: 1, size: 4 }).catch(() => null)
+    ])
+    const extract = (res) => Array.isArray(res) ? res : (res?.records || res?.list || [])
+    const allMyVideos = extract(pendingRes)
+    pendingWorks.value = allMyVideos.filter(v => v.status === 0).slice(0, 3)
+    publishedWorks.value = extract(publishedRes).filter(v => v.status === 1)
+    if (publishedWorks.value.length === 0 && allMyVideos.length > 0) {
+      publishedWorks.value = allMyVideos.filter(v => v.status === 1).slice(0, 4)
     }
+  }
+
+  try {
+    pendingLoading.value = true
+    publishedLoading.value = true
+    await fetchVideoLists()
   } catch (e) {
-    console.error('加载近期作品失败', e)
+    console.error('加载作品失败', e)
   } finally {
-    worksLoading.value = false
+    pendingLoading.value = false
+    publishedLoading.value = false
   }
 
   try {
@@ -655,11 +714,11 @@ onMounted(async () => {
 }
 
 .data-trend.up {
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .data-trend.down {
-  color: #ff4d4f;
+  color: var(--dy-color-danger);
 }
 
 .data-label {
@@ -728,6 +787,41 @@ onMounted(async () => {
   border-radius: 12px;
   padding: 20px 24px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dual-works-row {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 16px;
+}
+
+.pending-section .works-grid {
+  grid-template-columns: 1fr;
+}
+
+.pending-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: linear-gradient(135deg, #ffa940, #ffc069);
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.work-card.pending {
+  cursor: pointer;
+}
+
+.pending-stat {
+  color: #ffa940;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
 }
 
 .works-grid {
@@ -803,6 +897,16 @@ onMounted(async () => {
   gap: 10px;
   font-size: 11px;
   color: var(--dy-text-muted);
+}
+
+.work-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.title-icon {
+  vertical-align: -3px;
 }
 
 .works-empty {
@@ -1042,6 +1146,14 @@ onMounted(async () => {
   .works-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .dual-works-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pending-section .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -1068,6 +1180,10 @@ onMounted(async () => {
   }
 
   .interact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pending-section .works-grid {
     grid-template-columns: 1fr;
   }
 }

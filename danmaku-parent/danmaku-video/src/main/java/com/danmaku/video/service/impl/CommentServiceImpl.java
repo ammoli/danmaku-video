@@ -40,7 +40,7 @@ public class CommentServiceImpl implements CommentService {
     /**
      * 注入用户Dubbo服务，用于跨服务调用用户信息
      */
-    @DubboReference(version = "1.0.0", protocol = "dubbo", check = false)
+    @DubboReference(version = "1.0.0", protocol = "dubbo")
     private UserDubboService userDubboService;
 
     /**

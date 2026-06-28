@@ -69,7 +69,7 @@ const rules = {
   ],
   reason: [
     { required: true, message: '请输入举报原因', trigger: 'blur' },
-    { min: 5, message: '举报原因至少5个字符', trigger: 'blur' }
+    { min: 1, message: '举报原因至少1个字符', trigger: 'blur' }
   ]
 }
 

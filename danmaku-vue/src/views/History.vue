@@ -28,26 +28,25 @@
           </el-empty>
 
           <div v-else class="video-grid history-grid">
-            <div class="history-item" v-for="item in historyList" :key="item.videoId">
-              <div class="history-card" @click="goToVideo(item.video)">
+            <div class="history-item" v-for="item in historyList" :key="item.id">
+              <div class="history-card" @click="goToVideo(item)">
                 <div class="history-card-cover">
-                  <img v-if="item.video.coverUrl" :src="item.video.coverUrl" :alt="item.video.title" />
+                  <img v-if="item.coverUrl" :src="item.coverUrl" :alt="item.title" />
                   <div v-else class="cover-placeholder">
                     <span class="play-icon">▶</span>
                   </div>
-                  <div class="history-card-duration" v-if="item.video.duration">{{ item.video.duration }}</div>
                   <div class="history-card-stats">
-                    <span class="history-stat-item">▶ {{ formatCount(item.video.viewCount || 0) }}</span>
-                    <span class="history-stat-item">💬 {{ formatCount(item.video.commentCount || item.video.danmakuCount || 0) }}</span>
+                    <span class="history-stat-item">▶ {{ formatCount(item.viewCount || 0) }}</span>
+                    <span class="history-stat-item">💬 {{ formatCount(item.danmakuCount || 0) }}</span>
                   </div>
                 </div>
                 <div class="history-card-info">
-                  <h3 class="history-card-title">{{ item.video.title }}</h3>
+                  <h3 class="history-card-title">{{ item.title }}</h3>
                   <div class="history-card-meta">
-                    <div class="history-card-uploader" @click.stop="goToUploader(item.video)">
-                      <img v-if="item.video.avatar" :src="item.video.avatar" :alt="item.video.username" class="history-avatar-img" />
-                      <div v-else class="history-avatar">{{ item.video.username?.charAt(0) || 'U' }}</div>
-                      <span class="history-uploader-name">{{ item.video.username || '未知UP主' }}</span>
+                    <div class="history-card-uploader" @click.stop="goToUploader(item)">
+                      <img v-if="item.avatar" :src="item.avatar" :alt="item.username" class="history-avatar-img" />
+                      <div v-else class="history-avatar">{{ item.username?.charAt(0) || 'U' }}</div>
+                      <span class="history-uploader-name">{{ item.username || '未知UP主' }}</span>
                     </div>
                     <div class="history-watch-time">{{ formatWatchTime(item.watchTime) }}</div>
                   </div>
@@ -71,6 +70,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
+import { videoApi } from '@/services/videoApi'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import SideNav from '@/components/SideNav.vue'
 import AppHeader from '@/components/AppHeader.vue'
@@ -84,13 +84,13 @@ const formatCount = (count) => {
   return count.toString()
 }
 
-const goToVideo = (video) => {
-  router.push(`/video/${video.id}`)
+const goToVideo = (item) => {
+  router.push(`/video/${item.id}`)
 }
 
-const goToUploader = (video) => {
-  if (!video?.userId) return
-  router.push(`/user/${video.userId}`)
+const goToUploader = (item) => {
+  if (!item?.userId) return
+  router.push(`/user/${item.userId}`)
 }
 
 const loading = ref(false)
@@ -113,15 +113,6 @@ const formatWatchTime = (timeStr) => {
   return time.toLocaleDateString('zh-CN') + ' 观看'
 }
 
-const formatPublishTime = (timeStr) => {
-  if (!timeStr) return ''
-  const time = new Date(timeStr)
-  const year = time.getFullYear()
-  const month = String(time.getMonth() + 1).padStart(2, '0')
-  const day = String(time.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
 const loadHistory = async (append = false) => {
   if (!userStore.isLoggedIn) return
 
@@ -132,19 +123,18 @@ const loadHistory = async (append = false) => {
   }
 
   try {
-    const stored = localStorage.getItem('watch_history')
-    let allHistory = stored ? JSON.parse(stored) : []
-
-    allHistory.sort((a, b) => new Date(b.watchTime) - new Date(a.watchTime))
-
-    const start = (currentPage.value - 1) * pageSize.value
-    const end = start + pageSize.value
-    const pagedHistory = allHistory.slice(start, end)
-
-    historyList.value = append ? [...historyList.value, ...pagedHistory] : pagedHistory
-    hasMore.value = end < allHistory.length
+    const data = await videoApi.getWatchHistory({
+      page: currentPage.value,
+      size: pageSize.value
+    })
+    const list = data || []
+    historyList.value = append ? [...historyList.value, ...list] : list
+    hasMore.value = list.length === pageSize.value
   } catch (e) {
     console.error(e)
+    if (!append) {
+      historyList.value = []
+    }
   } finally {
     loading.value = false
     loadingMore.value = false
@@ -165,7 +155,7 @@ const handleClearHistory = async () => {
     })
 
     clearing.value = true
-    localStorage.removeItem('watch_history')
+    await videoApi.clearWatchHistory()
     historyList.value = []
     hasMore.value = false
     ElMessage.success('已清空观看历史')
@@ -180,7 +170,6 @@ const handleClearHistory = async () => {
 
 onMounted(() => {
   if (userStore.isLoggedIn) {
-    userStore.fetchUserInfo()
     loadHistory()
   }
 })
@@ -195,9 +184,9 @@ onMounted(() => {
 
 .main-content {
   flex: 1;
-  margin-left: 80px;
+  margin-left: var(--dy-sidebar-width);
   padding: 0 24px 24px;
-  max-width: calc(100vw - 80px);
+  max-width: calc(100vw - var(--dy-sidebar-width));
 }
 
 .login-prompt {

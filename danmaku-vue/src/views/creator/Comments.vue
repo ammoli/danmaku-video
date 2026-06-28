@@ -419,6 +419,11 @@ onMounted(() => {
   width: 120px;
 }
 
+/* placeholder 默认灰色看不清，改为跟随主题主文本色（light 近黑，dark 自适应反色） */
+.filter-select :deep(.el-select__placeholder.is-transparent) {
+  color: var(--dy-text-primary);
+}
+
 .search-input {
   padding: 8px 16px;
   border: 1px solid var(--dy-border, #e0e0e0);
@@ -469,21 +474,21 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 12px 24px;
-  background: #f5f5f5;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
   flex: 1;
 }
 
 .stat-item.pending {
-  background: #fffbe6;
+  background: var(--dy-color-warning-bg);
 }
 
 .stat-item.approved {
-  background: #f6ffed;
+  background: var(--dy-color-success-bg);
 }
 
 .stat-item.rejected {
-  background: #fff2f0;
+  background: var(--dy-color-danger-bg);
 }
 
 .stat-label {
@@ -499,15 +504,15 @@ onMounted(() => {
 }
 
 .stat-item.pending .stat-value {
-  color: #faad14;
+  color: var(--dy-color-warning);
 }
 
 .stat-item.approved .stat-value {
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .stat-item.rejected .stat-value {
-  color: #ff4d4f;
+  color: var(--dy-color-danger);
 }
 
 .batch-bar {
@@ -516,14 +521,14 @@ onMounted(() => {
   gap: 12px;
   margin-bottom: 16px;
   padding: 12px 16px;
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
   border-radius: 8px;
-  border: 1px solid #91d5ff;
+  border: 1px solid var(--dy-color-info-border);
 }
 
 .batch-info {
   font-size: 13px;
-  color: #1890ff;
+  color: var(--dy-color-info);
   font-weight: 500;
   margin-right: auto;
 }
@@ -539,19 +544,19 @@ onMounted(() => {
 }
 
 .approve-batch-btn {
-  background: #52c41a;
+  background: var(--dy-color-success);
 }
 
 .reject-batch-btn {
-  background: #faad14;
+  background: var(--dy-color-warning);
 }
 
 .delete-batch-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
 }
 
 .cancel-batch-btn {
-  background: #999;
+  background: var(--dy-border-strong);
 }
 
 .batch-btn:hover {
@@ -574,10 +579,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 12px 16px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   font-size: 13px;
   font-weight: 500;
-  color: #666;
+  color: var(--dy-text-secondary);
   border-bottom: 1px solid #f0f0f0;
   min-width: 900px;
 }
@@ -596,7 +601,7 @@ onMounted(() => {
 }
 
 .table-row:hover {
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
 }
 
 .col-check {
@@ -621,7 +626,7 @@ onMounted(() => {
 
 .comment-text {
   font-size: 14px;
-  color: #333;
+  color: var(--dy-text-primary);
   line-height: 1.5;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -632,7 +637,7 @@ onMounted(() => {
 
 .comment-reply {
   font-size: 12px;
-  color: #999;
+  color: var(--dy-text-muted);
   margin-top: 4px;
 }
 
@@ -663,7 +668,7 @@ onMounted(() => {
 
 .username {
   font-size: 13px;
-  color: #333;
+  color: var(--dy-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -676,7 +681,7 @@ onMounted(() => {
 
 .video-title {
   font-size: 12px;
-  color: #666;
+  color: var(--dy-text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -687,7 +692,7 @@ onMounted(() => {
   width: 90px;
   flex-shrink: 0;
   text-align: center;
-  color: #999;
+  color: var(--dy-text-muted);
   font-size: 12px;
 }
 
@@ -705,18 +710,18 @@ onMounted(() => {
 }
 
 .status-badge.pending {
-  background: #fffbe6;
-  color: #faad14;
+  background: var(--dy-color-warning-bg);
+  color: var(--dy-color-warning);
 }
 
 .status-badge.approved {
-  background: #f6ffed;
-  color: #52c41a;
+  background: var(--dy-color-success-bg);
+  color: var(--dy-color-success);
 }
 
 .status-badge.rejected {
-  background: #fff2f0;
-  color: #ff4d4f;
+  background: var(--dy-color-danger-bg);
+  color: var(--dy-color-danger);
 }
 
 .col-actions {
@@ -739,19 +744,19 @@ onMounted(() => {
 }
 
 .reply-btn {
-  background: #1890ff;
+  background: var(--dy-color-info);
 }
 
 .approve-btn {
-  background: #52c41a;
+  background: var(--dy-color-success);
 }
 
 .reject-btn {
-  background: #faad14;
+  background: var(--dy-color-warning);
 }
 
 .delete-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
 }
 
 .action-btn:hover {
@@ -773,7 +778,7 @@ onMounted(() => {
 
 .empty-text {
   font-size: 14px;
-  color: #999;
+  color: var(--dy-text-muted);
 }
 
 .pagination {
@@ -843,7 +848,7 @@ onMounted(() => {
 
 .reply-original {
   padding: 12px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
   margin-bottom: 16px;
 }
@@ -863,12 +868,12 @@ onMounted(() => {
 
 .reply-original-time {
   font-size: 12px;
-  color: #999;
+  color: var(--dy-text-muted);
 }
 
 .reply-original-text {
   font-size: 13px;
-  color: #666;
+  color: var(--dy-text-secondary);
   line-height: 1.5;
   margin: 0;
 }
@@ -916,7 +921,7 @@ onMounted(() => {
 }
 
 .cancel-btn:hover {
-  background: #e0e0e0;
+  background: var(--dy-border-strong);
 }
 
 .submit-btn {

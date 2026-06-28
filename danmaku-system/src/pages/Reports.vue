@@ -1,7 +1,10 @@
 <template>
-  <div>
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-bold text-slate-100">举报管理</h1>
+  <div class="space-y-6">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-50 tracking-tight">举报管理</h1>
+        <p class="text-sm text-slate-500 mt-1">处理用户举报内容，维护平台秩序</p>
+      </div>
       <el-select v-model="filterStatus" @change="page = 1; fetchReports()" style="width: 120px" placeholder="状态筛选">
         <el-option label="全部" :value="null" />
         <el-option label="待处理" :value="0" />
@@ -11,7 +14,7 @@
       </el-select>
     </div>
 
-    <div class="bg-surface rounded-xl border border-surface-light overflow-hidden">
+    <div class="glass-card overflow-hidden">
       <el-table :data="reports" v-loading="loading" style="width: 100%">
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column label="举报类型" min-width="100">

@@ -645,12 +645,12 @@ onMounted(() => {
 }
 
 .batch-delete {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
   color: #fff;
 }
 
 .batch-delete:hover {
-  background: #ff7875;
+  background: var(--dy-color-danger);
 }
 
 .table-section {
@@ -811,12 +811,12 @@ onMounted(() => {
 
 .status-badge.published {
   background: rgba(82, 196, 26, 0.15);
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .status-badge.reviewing {
   background: rgba(250, 173, 20, 0.15);
-  color: #faad14;
+  color: var(--dy-color-warning);
 }
 
 .status-badge.rejected {
@@ -879,14 +879,14 @@ onMounted(() => {
 
 .delete-btn {
   background: transparent;
-  color: #ff4d4f;
+  color: var(--dy-color-danger);
   border: 1px solid rgba(255, 77, 79, 0.3);
 }
 
 .delete-btn:hover {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
   color: #fff;
-  border-color: #ff4d4f;
+  border-color: var(--dy-color-danger);
 }
 
 .empty-state {

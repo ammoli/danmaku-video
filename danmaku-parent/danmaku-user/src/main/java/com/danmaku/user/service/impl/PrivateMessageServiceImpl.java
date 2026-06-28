@@ -31,7 +31,7 @@ public class PrivateMessageServiceImpl implements PrivateMessageService {
     @Autowired
     private ConversationService conversationService;
 
-    @DubboReference(version = "1.0.0", protocol = "dubbo", check = false, timeout = 3000)
+    @DubboReference(version = "1.0.0", protocol = "dubbo", timeout = 3000)
     private UserDubboService userDubboService;
 
     @Override

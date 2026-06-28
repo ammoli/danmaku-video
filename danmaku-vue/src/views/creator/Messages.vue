@@ -468,17 +468,17 @@ watch(activeTab, () => {
   flex-direction: column;
   align-items: center;
   padding: 12px 24px;
-  background: #f5f5f5;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
   flex: 1;
 }
 
 .stat-item.unread {
-  background: #fff2f0;
+  background: var(--dy-color-danger-bg);
 }
 
 .stat-item.today {
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
 }
 
 .stat-label {
@@ -494,11 +494,11 @@ watch(activeTab, () => {
 }
 
 .stat-item.unread .stat-value {
-  color: #ff4d4f;
+  color: var(--dy-color-danger);
 }
 
 .stat-item.today .stat-value {
-  color: #1890ff;
+  color: var(--dy-color-info);
 }
 
 .messages-container {
@@ -569,8 +569,8 @@ watch(activeTab, () => {
 }
 
 .tab-item:not(.active) .unread-count {
-  background: #fff2f0;
-  color: #ff4d4f;
+  background: var(--dy-color-danger-bg);
+  color: var(--dy-color-danger);
 }
 
 .sidebar-content {
@@ -585,7 +585,7 @@ watch(activeTab, () => {
   align-items: center;
   justify-content: center;
   height: 200px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
   text-align: center;
 }
 
@@ -603,7 +603,7 @@ watch(activeTab, () => {
 
 .empty-hint {
   font-size: 12px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
   margin: 0;
 }
 
@@ -707,14 +707,14 @@ watch(activeTab, () => {
 
 .conv-time {
   font-size: 11px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
   flex-shrink: 0;
   margin-left: 8px;
 }
 
 .conv-preview {
   font-size: 12px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -753,7 +753,7 @@ watch(activeTab, () => {
 
 .empty-chat .empty-hint {
   font-size: 13px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
   margin: 0;
 }
 
@@ -814,7 +814,7 @@ watch(activeTab, () => {
 
 .chat-user-status {
   font-size: 12px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
 }
 
 .chat-actions {
@@ -842,9 +842,9 @@ watch(activeTab, () => {
 }
 
 .action-btn.danger:hover {
-  background: #fff2f0;
-  color: #ff4d4f;
-  border-color: #ffccc7;
+  background: var(--dy-color-danger-bg);
+  color: var(--dy-color-danger);
+  border-color: var(--dy-color-danger-border);
 }
 
 .chat-messages {
@@ -862,7 +862,7 @@ watch(activeTab, () => {
   justify-content: center;
   gap: 8px;
   padding: 12px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
   font-size: 13px;
 }
 
@@ -949,7 +949,7 @@ watch(activeTab, () => {
 
 .message-time {
   font-size: 11px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
 }
 
 .message-self .message-time {
@@ -982,7 +982,7 @@ watch(activeTab, () => {
 
 .input-hint {
   font-size: 12px;
-  color: var(--dy-text-secondary, #999);
+  color: var(--dy-text-muted, #999);
 }
 
 .send-btn {

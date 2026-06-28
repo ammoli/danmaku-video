@@ -29,7 +29,7 @@ public class VideoController {
     @Autowired
     private CategoryMapper categoryMapper;
 
-    @DubboReference(version = "1.0.0", protocol = "dubbo", check = false)
+    @DubboReference(version = "1.0.0", protocol = "dubbo")
     private UserDubboService userDubboService;
 
     @GetMapping("/{id}")

@@ -23,7 +23,7 @@ public class CreatorController {
     @Autowired
     private UserFollowService userFollowService;
 
-    @DubboReference(version = "1.0.0", check = false)
+    @DubboReference(version = "1.0.0")
     private VideoDubboService videoDubboService;
 
     @PostMapping("/apply")
@@ -59,13 +59,12 @@ public class CreatorController {
         overview.put("totalComments", totalComments);
         overview.put("totalDanmus", totalDanmus);
         overview.put("totalFans", totalFans);
-        overview.put("totalCoins", totalFavorites);
+        overview.put("totalFavorites", totalFavorites);
         overview.put("viewTrend", 0);
         overview.put("likeTrend", 0);
         overview.put("commentTrend", 0);
         overview.put("danmuTrend", 0);
         overview.put("fansTrend", 0);
-        overview.put("coinTrend", 0);
         data.put("overview", overview);
 
         data.put("viewChart", Collections.emptyList());
@@ -144,7 +143,7 @@ public class CreatorController {
 
         data.put("pieChart", List.of(
                 createPieItem("点赞", (int) totalLikes),
-                createPieItem("投币/收藏", (int) totalFavorites),
+                createPieItem("收藏", (int) totalFavorites),
                 createPieItem("评论", (int) totalComments),
                 createPieItem("弹幕", (int) totalDanmus)
         ));
@@ -159,7 +158,7 @@ public class CreatorController {
                     item.put("title", v.getTitle());
                     item.put("viewCount", v.getViewCount());
                     item.put("likeCount", v.getLikeCount());
-                    item.put("coinCount", 0);
+                    item.put("favoriteCount", v.getFavoriteCount());
                     item.put("commentCount", 0);
                     item.put("danmuCount", v.getDanmakuCount());
                     item.put("coverUrl", v.getCoverUrl() != null ? v.getCoverUrl() : "");

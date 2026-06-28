@@ -378,21 +378,21 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 12px 24px;
-  background: #f5f5f5;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
   flex: 1;
 }
 
 .stat-item.mutual {
-  background: #f6ffed;
+  background: var(--dy-color-success-bg);
 }
 
 .stat-item.one-way {
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
 }
 
 .stat-item.active {
-  background: #fffbe6;
+  background: var(--dy-color-warning-bg);
 }
 
 .stat-label {
@@ -408,15 +408,15 @@ onMounted(() => {
 }
 
 .stat-item.mutual .stat-value {
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .stat-item.one-way .stat-value {
-  color: #1890ff;
+  color: var(--dy-color-info);
 }
 
 .stat-item.active .stat-value {
-  color: #faad14;
+  color: var(--dy-color-warning);
 }
 
 .batch-bar {
@@ -425,14 +425,14 @@ onMounted(() => {
   gap: 12px;
   margin-bottom: 16px;
   padding: 12px 16px;
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
   border-radius: 8px;
-  border: 1px solid #91d5ff;
+  border: 1px solid var(--dy-color-info-border);
 }
 
 .batch-info {
   font-size: 13px;
-  color: #1890ff;
+  color: var(--dy-color-info);
   font-weight: 500;
   margin-right: auto;
 }
@@ -448,11 +448,11 @@ onMounted(() => {
 }
 
 .unfollow-batch-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
 }
 
 .cancel-batch-btn {
-  background: #999;
+  background: var(--dy-border-strong);
 }
 
 .batch-btn:hover {
@@ -475,10 +475,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 12px 16px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   font-size: 13px;
   font-weight: 500;
-  color: #666;
+  color: var(--dy-text-secondary);
   border-bottom: 1px solid #f0f0f0;
 }
 
@@ -495,7 +495,7 @@ onMounted(() => {
 }
 
 .table-row:hover {
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
 }
 
 .col-check {
@@ -516,7 +516,7 @@ onMounted(() => {
   width: 50px;
   flex-shrink: 0;
   text-align: center;
-  color: #999;
+  color: var(--dy-text-muted);
   font-size: 12px;
 }
 
@@ -568,7 +568,7 @@ onMounted(() => {
 
 .user-desc {
   font-size: 12px;
-  color: #999;
+  color: var(--dy-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -582,7 +582,7 @@ onMounted(() => {
 
 .works-count {
   font-size: 13px;
-  color: #666;
+  color: var(--dy-text-secondary);
   font-weight: 500;
 }
 
@@ -590,7 +590,7 @@ onMounted(() => {
   width: 120px;
   flex-shrink: 0;
   text-align: center;
-  color: #666;
+  color: var(--dy-text-secondary);
   font-size: 13px;
 }
 
@@ -608,13 +608,13 @@ onMounted(() => {
 }
 
 .relation-badge.mutual {
-  background: #f6ffed;
-  color: #52c41a;
+  background: var(--dy-color-success-bg);
+  color: var(--dy-color-success);
 }
 
 .relation-badge.followed {
-  background: #f0f0f0;
-  color: #666;
+  background: var(--dy-bg-hover);
+  color: var(--dy-text-secondary);
 }
 
 .col-actions {
@@ -636,11 +636,11 @@ onMounted(() => {
 }
 
 .visit-btn {
-  background: #1890ff;
+  background: var(--dy-color-info);
 }
 
 .unfollow-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
 }
 
 .action-btn:hover {

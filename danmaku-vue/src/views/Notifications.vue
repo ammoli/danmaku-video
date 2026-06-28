@@ -254,7 +254,7 @@ onMounted(() => {
 
 <style scoped>
 .notifications-container { min-height: 100vh; background: var(--dy-bg-primary); }
-.main-content { margin-left: 80px; padding: 0 24px 24px; max-width: calc(100vw - 80px); }
+.main-content { margin-left: var(--dy-sidebar-width); padding: 0 24px 24px; max-width: calc(100vw - var(--dy-sidebar-width)); }
 .content-layout { display: flex; gap: 24px; }
 .sidebar-menu { width: 200px; flex-shrink: 0; background: var(--dy-bg-card); border-radius: 12px; padding: 8px; align-self: flex-start; }
 .menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; color: var(--dy-text-secondary); font-size: 14px; }

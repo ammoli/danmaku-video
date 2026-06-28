@@ -207,10 +207,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 12px 16px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   font-size: 13px;
   font-weight: 500;
-  color: #666;
+  color: var(--dy-text-secondary);
   border-bottom: 1px solid #f0f0f0;
 }
 
@@ -227,14 +227,14 @@ onMounted(() => {
 }
 
 .table-row:hover {
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
 }
 
 .col-rank {
   width: 50px;
   flex-shrink: 0;
   text-align: center;
-  color: #999;
+  color: var(--dy-text-muted);
   font-size: 12px;
 }
 
@@ -270,7 +270,7 @@ onMounted(() => {
 
 .content-text {
   font-size: 13px;
-  color: #666;
+  color: var(--dy-text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -281,7 +281,7 @@ onMounted(() => {
   width: 100px;
   flex-shrink: 0;
   text-align: center;
-  color: #999;
+  color: var(--dy-text-muted);
   font-size: 12px;
 }
 
@@ -303,12 +303,12 @@ onMounted(() => {
 }
 
 .view-btn {
-  background: #1890ff;
+  background: var(--dy-color-info);
   color: white;
 }
 
 .delete-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
   color: white;
 }
 
@@ -444,6 +444,6 @@ onMounted(() => {
 }
 
 .close-btn:hover {
-  background: #e0e0e0;
+  background: var(--dy-border-strong);
 }
 </style>

@@ -4,36 +4,269 @@
   box-sizing: border-box;
 }
 
+/* ============================================================
+   设计系统变量层（Design Tokens）
+   原则：所有变量默认值 = 原硬编码值，保证零视觉回归
+   ============================================================ */
 :root,
 [data-theme="light"] {
+  /* ---- 颜色：背景 ---- */
   --dy-bg-primary: #ffffff;
   --dy-bg-secondary: #f5f5f7;
   --dy-bg-card: #ffffff;
   --dy-bg-hover: #f0f0f2;
+
+  /* ---- 颜色：边框 / 文本 ---- */
   --dy-border: #e5e5e7;
+  --dy-border-strong: #d0d0d4;
   --dy-text-primary: #1f1f1f;
   --dy-text-secondary: #6b6b6b;
   --dy-text-muted: #999999;
+
+  /* ---- 颜色：主题色 ---- */
   --dy-accent: #fe2c55;
   --dy-accent-secondary: #ff6b8a;
+  --dy-accent-hover: #e6264d;
+
+  /* ---- 颜色：状态色（Ant Design 色板，light 保持原值） ----
+     danger=错误/危险  info=信息/链接  success=成功  warning=警告
+     主色用于文本/按钮背景，bg 用于浅色标签背景，border 用于边框 */
+  --dy-color-danger: #ff4d4f;
+  --dy-color-danger-bg: #fff2f0;
+  --dy-color-danger-border: #ffccc7;
+  --dy-color-info: #1890ff;
+  --dy-color-info-bg: #e6f7ff;
+  --dy-color-info-border: #91d5ff;
+  --dy-color-success: #52c41a;
+  --dy-color-success-bg: #f6ffed;
+  --dy-color-warning: #faad14;
+  --dy-color-warning-bg: #fffbe6;
+
+  /* ---- 圆角规范 ----
+     sm=小元素  md=中等  lg=卡片/按钮  xl=大卡片  full=头像/药丸 */
+  --dy-radius-sm: 6px;
+  --dy-radius-md: 10px;
+  --dy-radius-lg: 14px;
+  --dy-radius-xl: 20px;
+  --dy-radius-full: 9999px;
+
+  /* ---- 间距规范（4 的倍数） ---- */
+  --dy-space-1: 4px;
+  --dy-space-2: 8px;
+  --dy-space-3: 12px;
+  --dy-space-4: 16px;
+  --dy-space-5: 20px;
+  --dy-space-6: 24px;
+  --dy-space-7: 32px;
+  --dy-space-8: 40px;
+
+  /* ---- 阴影规范 ----
+     sm=微浮  md=常规  lg=悬停  xl=弹层  accent=主题色 */
+  --dy-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --dy-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --dy-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --dy-shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.16);
+  --dy-shadow-accent: 0 4px 16px rgba(254, 44, 85, 0.35);
+
+  /* ---- 动效时长 ----
+     fast=hover  normal=body/常规  slow=卡片  slower=图片缩放 */
+  --dy-duration-fast: 0.2s;
+  --dy-duration-normal: 0.3s;
+  --dy-duration-slow: 0.35s;
+  --dy-duration-slower: 0.45s;
+
+  /* ---- 动效缓动曲线 ---- */
+  --dy-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dy-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --dy-ease-out: ease-out;
+
+  /* ---- 字体层级 ---- */
+  --dy-text-xs: 11px;
+  --dy-text-sm: 12px;
+  --dy-text-base: 13px;
+  --dy-text-md: 14px;
+  --dy-text-lg: 16px;
+  --dy-text-xl: 18px;
+  --dy-text-2xl: 20px;
+  --dy-text-3xl: 24px;
+
+  /* ---- 字重 ---- */
+  --dy-font-normal: 400;
+  --dy-font-medium: 500;
+  --dy-font-semibold: 600;
+  --dy-font-bold: 700;
+
+  /* ---- 层级 z-index ---- */
+  --dy-z-sticky: 50;
+  --dy-z-header: 100;
+  --dy-z-dropdown: 500;
+  --dy-z-modal: 1000;
+  --dy-z-toast: 2000;
+
+  /* ---- 布局：侧栏宽度（移动端抽屉化时覆盖为 0） ---- */
+  --dy-sidebar-width: 80px;
 }
 
+/* ============================================================
+   全局响应式：移动端侧栏抽屉化，主内容区占满宽度
+   ============================================================ */
+@media (max-width: 768px) {
+  :root {
+    --dy-sidebar-width: 0;
+  }
+}
+
+/* ============================================================
+   暗黑模式：增强阴影可见性 + 边框对比度
+   ============================================================ */
 [data-theme="dark"] {
+  /* ---- 颜色：背景 ---- */
   --dy-bg-primary: #121212;
   --dy-bg-secondary: #1e1e1e;
   --dy-bg-card: #252525;
   --dy-bg-hover: #2a2a2a;
-  --dy-border: #333333;
+
+  /* ---- 颜色：边框 / 文本
+       边框由 #333 提升到 #3a3a3a，增强与 #252525 卡片的对比度 ---- */
+  --dy-border: #3a3a3a;
+  --dy-border-strong: #4a4a4a;
   --dy-text-primary: #e5e5e5;
   --dy-text-secondary: #a0a0a0;
   --dy-text-muted: #6b6b6b;
+
+  /* ---- 颜色：主题色 ---- */
   --dy-accent: #fe2c55;
   --dy-accent-secondary: #ff6b8a;
+  --dy-accent-hover: #ff4d6d;
+
+  /* ---- 颜色：状态色（暗黑专用）
+       主色提亮增强深色背景可见性，浅背景改半透明深色避免过亮 ---- */
+  --dy-color-danger: #ff7875;
+  --dy-color-danger-bg: rgba(255, 77, 79, 0.15);
+  --dy-color-danger-border: rgba(255, 120, 117, 0.3);
+  --dy-color-info: #40a9ff;
+  --dy-color-info-bg: rgba(24, 144, 255, 0.15);
+  --dy-color-info-border: rgba(64, 169, 255, 0.3);
+  --dy-color-success: #73d13d;
+  --dy-color-success-bg: rgba(82, 196, 26, 0.15);
+  --dy-color-warning: #ffc53d;
+  --dy-color-warning-bg: rgba(250, 173, 20, 0.15);
+
+  /* ---- 圆角 / 间距 / 动效 / 字体：复用 light 值 ---- */
+  --dy-radius-sm: 6px;
+  --dy-radius-md: 10px;
+  --dy-radius-lg: 14px;
+  --dy-radius-xl: 20px;
+  --dy-radius-full: 9999px;
+
+  --dy-space-1: 4px;
+  --dy-space-2: 8px;
+  --dy-space-3: 12px;
+  --dy-space-4: 16px;
+  --dy-space-5: 20px;
+  --dy-space-6: 24px;
+  --dy-space-7: 32px;
+  --dy-space-8: 40px;
+
+  /* ---- 阴影：暗黑专用，加深 + 加亮边
+       深色背景下浅阴影不可见，改用更深的黑 + 微亮边模拟立体感 ---- */
+  --dy-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --dy-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5),
+                  0 0 0 1px rgba(255, 255, 255, 0.04);
+  --dy-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6),
+                  0 0 0 1px rgba(255, 255, 255, 0.06);
+  --dy-shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.7),
+                  0 0 0 1px rgba(255, 255, 255, 0.08);
+  --dy-shadow-accent: 0 4px 16px rgba(254, 44, 85, 0.4),
+                      0 0 0 1px rgba(254, 44, 85, 0.2);
+
+  --dy-duration-fast: 0.2s;
+  --dy-duration-normal: 0.3s;
+  --dy-duration-slow: 0.35s;
+  --dy-duration-slower: 0.45s;
+
+  --dy-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dy-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --dy-ease-out: ease-out;
+
+  --dy-text-xs: 11px;
+  --dy-text-sm: 12px;
+  --dy-text-base: 13px;
+  --dy-text-md: 14px;
+  --dy-text-lg: 16px;
+  --dy-text-xl: 18px;
+  --dy-text-2xl: 20px;
+  --dy-text-3xl: 24px;
+
+  --dy-font-normal: 400;
+  --dy-font-medium: 500;
+  --dy-font-semibold: 600;
+  --dy-font-bold: 700;
+
+  --dy-z-sticky: 50;
+  --dy-z-header: 100;
+  --dy-z-dropdown: 500;
+  --dy-z-modal: 1000;
+  --dy-z-toast: 2000;
 }
 
+/* ============================================================
+   全局基础样式
+   ============================================================ */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background: var(--dy-bg-primary);
   color: var(--dy-text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color var(--dy-duration-normal) var(--dy-ease-standard),
+              color var(--dy-duration-normal) var(--dy-ease-standard);
+}
+
+/* ============================================================
+   滚动条美化（Webkit + Firefox）
+   ============================================================ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dy-border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dy-border);
+  border-radius: var(--dy-radius-full);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dy-text-muted);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 文本选中色（主题色统一） */
+::selection {
+  background: rgba(254, 44, 85, 0.25);
+  color: var(--dy-text-primary);
+}
+
+/* 链接默认过渡 */
+a {
+  transition: color var(--dy-duration-fast) var(--dy-ease-standard);
+}
+
+/* 按钮默认过渡（避免点击态突变） */
+button {
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
 }

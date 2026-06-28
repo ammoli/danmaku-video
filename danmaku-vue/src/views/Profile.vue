@@ -39,7 +39,7 @@
               </div>
             </div>
 
-            <div class="user-actions">
+            <div class="user-actions" v-if="false">
               <button class="action-btn primary" v-if="!isFollowing" @click="handleFollow">
                 <span class="btn-icon">+</span>
                 <span>关注</span>
@@ -301,6 +301,16 @@
           </button>
         </template>
       </el-dialog>
+
+      <el-dialog v-model="showFollowSelfModal" title="提示" width="380px" class="follow-self-dialog">
+        <div class="follow-self-content">
+          <div class="follow-self-icon">🙅</div>
+          <p class="follow-self-text">不能关注自己哦，去看看其他小伙伴吧～</p>
+        </div>
+        <template #footer>
+          <button class="dialog-btn confirm" @click="showFollowSelfModal = false">我知道了</button>
+        </template>
+      </el-dialog>
     </main>
   </div>
 </template>
@@ -348,6 +358,7 @@ const favoriteSorts = [
   { label: '最近投稿', value: 'newest' }
 ]
 const showPasswordModal = ref(false)
+const showFollowSelfModal = ref(false)
 const passwordSubmitting = ref(false)
 const passwordForm = reactive({
   oldPassword: '',
@@ -411,7 +422,8 @@ const loadMyVideos = async () => {
   try {
     loading.value = true
     const data = await videoApi.getMyVideos({ page: 1, size: 20 })
-    myVideos.value = data || []
+    // 只展示已过审(status===1)的视频，未过审/下架的在创作中心管理
+    myVideos.value = (data || []).filter(v => v.status === 1)
   } catch (e) {
     console.error('加载我的视频失败:', e)
     myVideos.value = []
@@ -558,6 +570,13 @@ const handleCancelEdit = () => {
 
 const handleFollow = async () => {
   if (!requireAuth()) return
+
+  // 前端拦截：不能关注自己
+  if (userInfo.value && userStore.userInfo && userInfo.value.id === userStore.userInfo.id) {
+    showFollowSelfModal.value = true
+    return
+  }
+
   try {
     if (isFollowing.value) {
       await followApi.unfollowUser(userInfo.value.id)
@@ -569,8 +588,12 @@ const handleFollow = async () => {
       ElMessage.success('关注成功')
     }
   } catch (e) {
-    console.error(e)
-    ElMessage.error('操作失败')
+    // 兜底：按业务 code 路由处理（4100 = 不能关注自己）
+    if (e?.code === 4100) {
+      showFollowSelfModal.value = true
+    } else {
+      console.error(e)
+    }
   }
 }
 
@@ -633,9 +656,9 @@ onMounted(() => {
 }
 
 .main-content {
-  margin-left: 80px;
+  margin-left: var(--dy-sidebar-width);
   padding: 0 24px 24px;
-  max-width: calc(100vw - 80px);
+  max-width: calc(100vw - var(--dy-sidebar-width));
 }
 
 .profile-layout {
@@ -1388,6 +1411,26 @@ onMounted(() => {
 
 .dialog-btn.confirm:hover {
   background: #e6264d;
+}
+
+.follow-self-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 4px;
+  gap: 12px;
+}
+
+.follow-self-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.follow-self-text {
+  font-size: 14px;
+  color: var(--dy-text-secondary);
+  text-align: center;
+  margin: 0;
 }
 
 @media (max-width: 1024px) {

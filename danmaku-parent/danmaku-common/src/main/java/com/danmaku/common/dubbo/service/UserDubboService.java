@@ -48,4 +48,20 @@ public interface UserDubboService {
      * @return 如果存在返回true，否则返回false
      */
     boolean existsById(Long userId);
+
+    /**
+     * 获取用户的粉丝数
+     *
+     * @param userId 用户ID
+     * @return 粉丝数
+     */
+    Long getFollowerCount(Long userId);
+
+    /**
+     * 获取用户的关注数
+     *
+     * @param userId 用户ID
+     * @return 关注数
+     */
+    Long getFollowingCount(Long userId);
 }

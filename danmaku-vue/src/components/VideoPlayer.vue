@@ -16,10 +16,17 @@
         v-for="danmaku in visibleDanmaku"
         :key="danmaku.id"
         class="danmaku-item"
-        :class="getDanmakuClass(danmaku)"
+        :class="[getDanmakuClass(danmaku), { 'danmaku-hovered': hoveredDanmakuId === danmaku.id }]"
         :style="getDanmakuStyle(danmaku)"
+        @mouseenter="handleDanmakuHover(danmaku)"
+        @mouseleave="handleDanmakuLeave"
       >
         {{ danmaku.content }}
+        <button
+          v-show="hoveredDanmakuId === danmaku.id"
+          class="danmaku-report-btn"
+          @click.stop="handleReportDanmaku(danmaku)"
+        >举报</button>
       </div>
     </div>
 
@@ -71,7 +78,7 @@
           <span class="time-display">{{ formatTime(currentTime) }} / {{ formatTime(duration) }}</span>
           
           <div class="playback-rate-control">
-            <el-dropdown trigger="click" @command="handlePlaybackRateChange">
+            <el-dropdown trigger="click" placement="top" :teleported="false" @command="handlePlaybackRateChange">
               <el-button size="small" class="rate-btn">
                 {{ playbackRate }}x
                 <el-icon class="el-icon--right"><Setting /></el-icon>
@@ -111,6 +118,7 @@
             trigger="click"
             placement="top"
             width="440"
+            :teleported="false"
           >
             <template #reference>
               <el-button :icon="Setting" circle class="control-btn" title="弹幕设置" />
@@ -255,12 +263,20 @@
           />
 
           <el-button
-            :icon="isFullscreen ? 'Expand' : 'FullScreen'"
             circle
             class="control-btn"
             @click="toggleFullscreen"
             :title="isFullscreen ? '退出全屏' : '全屏'"
-          />
+          >
+            <i class="el-icon">
+              <svg v-if="!isFullscreen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+              </svg>
+              <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>
+              </svg>
+            </i>
+          </el-button>
         </div>
       </div>
     </div>
@@ -272,7 +288,7 @@ import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useUserStore } from '@/stores/user'
 import { useRequireAuth } from '@/composables/useRequireAuth'
 import danmakuWs from '@/services/danmakuWs'
-import { VideoPlay, VideoPause, View, Hide, FullScreen, Expand, Setting, ChatDotRound } from '@element-plus/icons-vue'
+import { VideoPlay, VideoPause, View, Hide, Setting, ChatDotRound } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 
 const userStore = useUserStore()
@@ -293,7 +309,7 @@ const props = defineProps({
   }
 })
 
-const emit = defineEmits(['timeupdate', 'loaded'])
+const emit = defineEmits(['timeupdate', 'loaded', 'reportDanmaku'])
 
 const wrapperRef = ref(null)
 const videoRef = ref(null)
@@ -325,6 +341,7 @@ const danmakuArea = ref(100)
 const activeDanmaku = ref([])
 const danmakuPool = ref([])
 const processedDanmakuIds = ref(new Set())
+const hoveredDanmakuId = ref(null)
 let danmakuAnimationFrameId = null
 let lastAnimationTime = 0
 
@@ -461,7 +478,7 @@ const danmakuAnimationLoop = (timestamp) => {
   })
 
   activeDanmaku.value.forEach(d => {
-    if (d.position === 1) {
+    if (d.position === 1 && d.id !== hoveredDanmakuId.value) {
       d.left -= (d.moveSpeed * deltaTime) / 16.67
     }
   })
@@ -518,6 +535,18 @@ const handleSpeedChange = () => {
 
 const toggleDanmakuVisibility = () => {
   isDanmakuVisible.value = !isDanmakuVisible.value
+}
+
+const handleDanmakuHover = (danmaku) => {
+  hoveredDanmakuId.value = danmaku.id
+}
+
+const handleDanmakuLeave = () => {
+  hoveredDanmakuId.value = null
+}
+
+const handleReportDanmaku = (danmaku) => {
+  emit('reportDanmaku', danmaku)
 }
 
 const openDanmakuInput = () => {
@@ -793,6 +822,33 @@ defineExpose({
   z-index: 5;
   line-height: 1;
   padding: 2px 4px;
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.danmaku-item.danmaku-hovered {
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 6;
+}
+
+.danmaku-report-btn {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #fff;
+  background: rgba(255, 77, 79, 0.85);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  pointer-events: auto;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+
+.danmaku-report-btn:hover {
+  background: rgba(255, 77, 79, 1);
 }
 
 .danmaku-item.danmaku-top {
@@ -908,15 +964,16 @@ defineExpose({
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .control-center {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  max-width: 400px;
-  margin: 0 20px;
+  margin: 0 16px;
 }
 
 .time-display {
@@ -963,6 +1020,7 @@ defineExpose({
 
 .danmaku-inline-input {
   width: 100%;
+  max-width: 220px;
   padding: 8px 12px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 4px;

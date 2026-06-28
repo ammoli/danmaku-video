@@ -19,10 +19,10 @@ public class AdminStatsController {
     @Autowired
     private UserMapper userMapper;
 
-    @DubboReference(version = "1.0.0", check = false)
+    @DubboReference(version = "1.0.0")
     private VideoDubboService videoDubboService;
 
-    @DubboReference(version = "1.0.0", check = false)
+    @DubboReference(version = "1.0.0")
     private DanmakuDubboService danmakuDubboService;
 
     @GetMapping("/summary")

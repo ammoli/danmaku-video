@@ -13,7 +13,7 @@
       <div class="modal-layout">
         <div class="modal-left">
           <video ref="videoBg" class="video-bg" autoplay muted loop playsinline>
-            <source :src="'/13300026.mp4'" type="video/mp4" />
+            <source src="/ex.mp4" type="video/mp4" />
           </video>
 
           <div class="left-content">

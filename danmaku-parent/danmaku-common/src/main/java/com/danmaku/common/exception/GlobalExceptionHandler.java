@@ -3,8 +3,10 @@ package com.danmaku.common.exception;
 import com.danmaku.common.util.RespResult;
 import org.springframework.validation.BindException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /**
  * 全局异常处理器
@@ -50,6 +52,28 @@ public class GlobalExceptionHandler {
                 ? e.getFieldError().getDefaultMessage()
                 : "参数绑定失败";
         return RespResult.error(400, message);
+    }
+
+    /**
+     * 处理缺少必填请求参数异常（@RequestParam 缺失）
+     *
+     * @param e 参数缺失异常
+     * @return 400 错误响应
+     */
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public RespResult<Void> handleMissingParam(MissingServletRequestParameterException e) {
+        return RespResult.error(400, "缺少必填参数: " + e.getParameterName());
+    }
+
+    /**
+     * 处理请求参数类型不匹配异常
+     *
+     * @param e 类型不匹配异常
+     * @return 400 错误响应
+     */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public RespResult<Void> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
+        return RespResult.error(400, "参数类型错误: " + e.getName());
     }
 
     /**

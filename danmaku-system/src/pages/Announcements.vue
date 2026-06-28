@@ -1,14 +1,17 @@
 <template>
   <div class="space-y-6">
-    <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold text-slate-100">公告管理</h1>
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-50 tracking-tight">公告管理</h1>
+        <p class="text-sm text-slate-500 mt-1">发布、编辑与管理平台公告</p>
+      </div>
       <el-button type="primary" @click="openCreateModal">
         <el-icon><Plus /></el-icon>
         发布公告
       </el-button>
     </div>
 
-    <div class="bg-surface rounded-xl border border-surface-light overflow-hidden">
+    <div class="glass-card overflow-hidden">
       <el-table :data="announcements" v-loading="loading" style="width: 100%">
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column prop="title" label="标题" min-width="200">

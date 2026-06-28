@@ -6,7 +6,7 @@
 
     <div class="summary-cards">
       <div class="summary-card">
-        <div class="card-icon">👥</div>
+        <div class="card-icon"><Icon name="users" :size="28" /></div>
         <div class="card-content">
           <div class="card-label">粉丝总数</div>
           <div class="card-value">{{ formatCount(fansStats.totalFans) }}</div>
@@ -16,21 +16,21 @@
         </div>
       </div>
       <div class="summary-card">
-        <div class="card-icon">➕</div>
+        <div class="card-icon"><Icon name="user-plus" :size="28" /></div>
         <div class="card-content">
           <div class="card-label">新增粉丝</div>
           <div class="card-value">{{ formatCount(fansStats.newFans) }}</div>
         </div>
       </div>
       <div class="summary-card">
-        <div class="card-icon">➖</div>
+        <div class="card-icon"><Icon name="user-minus" :size="28" /></div>
         <div class="card-content">
           <div class="card-label">流失粉丝</div>
           <div class="card-value">{{ formatCount(fansStats.lostFans) }}</div>
         </div>
       </div>
       <div class="summary-card">
-        <div class="card-icon">📈</div>
+        <div class="card-icon"><Icon name="trending-up" :size="28" /></div>
         <div class="card-content">
           <div class="card-label">净增长</div>
           <div class="card-value">{{ formatCount(fansStats.netGrowth) }}</div>
@@ -81,9 +81,11 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { creatorApi } from '@/services/creatorApi'
+import Icon from '@/components/Icon.vue'
 import * as echarts from 'echarts'
+import { useThemeStore } from '@/stores/theme'
 
 const fansStats = ref({
   totalFans: 0,
@@ -100,6 +102,7 @@ const activeTimeData = ref([])
 const interestData = ref([])
 const recentFans = ref([])
 
+const themeStore = useThemeStore()
 const fansTrendChartRef = ref(null)
 const ageChartRef = ref(null)
 const genderChartRef = ref(null)
@@ -288,6 +291,7 @@ const loadMockData = () => {
 }
 
 const initCharts = () => {
+  const colors = themeStore.echartsColors
   if (fansTrendChartRef.value) {
     if (fansTrendChart) fansTrendChart.dispose()
     fansTrendChart = echarts.init(fansTrendChartRef.value)
@@ -337,13 +341,13 @@ const initCharts = () => {
           name: '新增粉丝',
           type: 'bar',
           data: fansTrendData.value.map(item => item.newFans),
-          itemStyle: { color: '#fe2c55' }
+          itemStyle: { color: colors.brand }
         },
         {
           name: '取关粉丝',
           type: 'bar',
           data: fansTrendData.value.map(item => item.lostFans),
-          itemStyle: { color: '#ff6b8a' }
+          itemStyle: { color: colors.brandSecondary }
         },
         {
           name: '粉丝总数',
@@ -351,7 +355,7 @@ const initCharts = () => {
           yAxisIndex: 1,
           data: fansTrendData.value.map(item => item.totalFans),
           smooth: true,
-          itemStyle: { color: '#1890ff' },
+          itemStyle: { color: colors.info },
           symbol: 'none'
         }
       ]
@@ -373,7 +377,7 @@ const initCharts = () => {
         avoidLabelOverlap: false,
         itemStyle: {
           borderRadius: 8,
-          borderColor: '#fff',
+          borderColor: colors.borderColor,
           borderWidth: 2
         },
         label: {
@@ -415,7 +419,7 @@ const initCharts = () => {
         label: {
           formatter: '{b}\n{c}人\n{d}%'
         },
-        color: ['#1890ff', '#fe2c55']
+        color: [colors.info, colors.brand]
       }]
     }
     genderChart.setOption(option)
@@ -450,11 +454,11 @@ const initCharts = () => {
         type: 'line',
         data: activeTimeData.value.map(item => item.value),
         smooth: true,
-        itemStyle: { color: '#52c41a' },
+        itemStyle: { color: colors.success },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(82, 196, 26, 0.3)' },
-            { offset: 1, color: 'rgba(82, 196, 26, 0.05)' }
+            { offset: 0, color: `rgba(${colors.successRgb}, 0.3)` },
+            { offset: 1, color: `rgba(${colors.successRgb}, 0.05)` }
           ])
         }
       }]
@@ -496,6 +500,10 @@ const handleResize = () => {
   interestChart?.resize()
 }
 
+watch(() => themeStore.isDark, () => {
+  initCharts()
+})
+
 onMounted(() => {
   loadFansData()
   window.addEventListener('resize', handleResize)
@@ -523,7 +531,7 @@ onUnmounted(() => {
 .page-title {
   font-size: 20px;
   font-weight: 600;
-  color: #333;
+  color: var(--dy-text-primary);
   margin: 0;
 }
 
@@ -535,7 +543,7 @@ onUnmounted(() => {
 }
 
 .summary-card {
-  background: white;
+  background: var(--dy-bg-card);
   border-radius: 12px;
   padding: 24px;
   display: flex;
@@ -552,7 +560,8 @@ onUnmounted(() => {
 
 .card-icon {
   font-size: 36px;
-  background: #fff0f3;
+  background: var(--dy-color-danger-bg);
+  color: var(--dy-color-danger);
   border-radius: 12px;
   width: 60px;
   height: 60px;
@@ -567,14 +576,14 @@ onUnmounted(() => {
 
 .card-label {
   font-size: 13px;
-  color: #666;
+  color: var(--dy-text-secondary);
   margin-bottom: 8px;
 }
 
 .card-value {
   font-size: 28px;
   font-weight: bold;
-  color: #333;
+  color: var(--dy-text-primary);
   margin-bottom: 4px;
 }
 
@@ -586,11 +595,11 @@ onUnmounted(() => {
 }
 
 .card-trend.up {
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .card-trend.down {
-  color: #ff4d4f;
+  color: var(--dy-color-danger);
 }
 
 .charts-section {
@@ -598,7 +607,7 @@ onUnmounted(() => {
 }
 
 .chart-card {
-  background: white;
+  background: var(--dy-bg-card);
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -611,7 +620,7 @@ onUnmounted(() => {
 .chart-title {
   font-size: 16px;
   font-weight: 600;
-  color: #333;
+  color: var(--dy-text-primary);
   margin: 0 0 16px;
 }
 
@@ -628,7 +637,7 @@ onUnmounted(() => {
 }
 
 .recent-fans-section {
-  background: white;
+  background: var(--dy-bg-card);
   border-radius: 12px;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -637,7 +646,7 @@ onUnmounted(() => {
 .section-title {
   font-size: 16px;
   font-weight: 600;
-  color: #333;
+  color: var(--dy-text-primary);
   margin: 0 0 16px;
 }
 
@@ -653,12 +662,12 @@ onUnmounted(() => {
   align-items: center;
   padding: 16px;
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   transition: background 0.2s;
 }
 
 .fan-card:hover {
-  background: #f0f0f0;
+  background: var(--dy-bg-hover);
 }
 
 .fan-avatar {
@@ -689,7 +698,7 @@ onUnmounted(() => {
 
 .fan-name {
   font-size: 14px;
-  color: #333;
+  color: var(--dy-text-primary);
   margin-bottom: 4px;
   text-align: center;
   overflow: hidden;
@@ -700,7 +709,7 @@ onUnmounted(() => {
 
 .fan-follow-time {
   font-size: 12px;
-  color: #999;
+  color: var(--dy-text-muted);
 }
 
 @media (max-width: 1200px) {

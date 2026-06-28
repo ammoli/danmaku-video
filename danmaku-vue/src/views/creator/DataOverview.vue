@@ -55,16 +55,6 @@
           {{ overview.fansTrend >= 0 ? '↑' : '↓' }} {{ Math.abs(overview.fansTrend) }}%
         </div>
       </div>
-      <div class="stat-card">
-        <div class="stat-header">
-          <span class="stat-icon coin">💰</span>
-          <span class="stat-label">投币数</span>
-        </div>
-        <div class="stat-value">{{ formatCount(overview.totalCoins) }}</div>
-        <div class="stat-trend" :class="overview.coinTrend >= 0 ? 'up' : 'down'">
-          {{ overview.coinTrend >= 0 ? '↑' : '↓' }} {{ Math.abs(overview.coinTrend) }}%
-        </div>
-      </div>
     </div>
 
     <div class="charts-section">
@@ -122,13 +112,11 @@ const overview = ref({
   totalComments: 0,
   totalDanmus: 0,
   totalFans: 0,
-  totalCoins: 0,
   viewTrend: 0,
   likeTrend: 0,
   commentTrend: 0,
   danmuTrend: 0,
   fansTrend: 0,
-  coinTrend: 0
 })
 
 const viewChartData = ref([])
@@ -191,13 +179,11 @@ const loadMockData = () => {
     totalComments: 12300,
     totalDanmus: 45600,
     totalFans: 56700,
-    totalCoins: 34500,
     viewTrend: 15.2,
     likeTrend: 8.5,
     commentTrend: -3.2,
     danmuTrend: 12.1,
-    fansTrend: 22.3,
-    coinTrend: 5.7
+    fansTrend: 22.3
   }
 
   viewChartData.value = [
@@ -399,10 +385,6 @@ onUnmounted(() => {
 
 .stat-icon.fans {
   color: #722ed1;
-}
-
-.stat-icon.coin {
-  color: #faad14;
 }
 
 .stat-label {

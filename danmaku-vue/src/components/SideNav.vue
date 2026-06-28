@@ -1,8 +1,15 @@
 <template>
-  <aside class="side-nav">
+  <!-- 移动端遮罩层 -->
+  <div
+    class="nav-overlay"
+    v-if="sidebarStore.isOpen"
+    @click="sidebarStore.close"
+  ></div>
+
+  <aside class="side-nav" :class="{ 'nav-open': sidebarStore.isOpen }">
     <div class="nav-logo">
-      <router-link to="/home">
-        <span class="logo-text">莯郴</span>
+      <router-link to="/home" @click="sidebarStore.close">
+        <img :src="logoText" alt="莯郴" class="logo-text-img" />
       </router-link>
     </div>
 
@@ -13,9 +20,25 @@
         :to="item.path"
         class="nav-item"
         :class="{ active: isActive(item.path) }"
+        @click="sidebarStore.close"
       >
         <span class="nav-icon" v-html="item.icon"></span>
         <span class="nav-label">{{ item.label }}</span>
+        <button
+          v-if="item.path === '/home'"
+          class="nav-refresh-btn"
+          type="button"
+          title="刷新页面"
+          aria-label="刷新页面"
+          @click.stop.prevent="handleRefresh"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+            <path d="M21 3v5h-5" />
+            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+            <path d="M8 16H3v5" />
+          </svg>
+        </button>
       </router-link>
     </nav>
 
@@ -39,13 +62,16 @@ import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useThemeStore } from '@/stores/theme'
 import { useModalStore } from '@/stores/modal'
+import { useSidebarStore } from '@/stores/sidebar'
 import ThemeToggle from './ThemeToggle.vue'
+import logoText from '@/assets/logo/logo-text.svg'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
 const themeStore = useThemeStore()
 const modalStore = useModalStore()
+const sidebarStore = useSidebarStore()
 
 const homeIcon = computed(() => {
   if (themeStore.isDark) {
@@ -73,16 +99,24 @@ const isActive = (path) => {
 }
 
 const handleLogout = () => {
+  sidebarStore.close()
   userStore.logout()
   router.push('/home')
 }
 
 const handleLogin = () => {
+  sidebarStore.close()
   modalStore.openLoginModal()
 }
 
 const handleRegister = () => {
+  sidebarStore.close()
   modalStore.openRegisterModal()
+}
+
+const handleRefresh = () => {
+  sidebarStore.close()
+  window.location.reload()
 }
 </script>
 
@@ -91,60 +125,63 @@ const handleRegister = () => {
   position: fixed;
   left: 0;
   top: 0;
-  width: 80px;
+  width: 100px;
   height: 100vh;
   background: var(--dy-bg-secondary);
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 20px 0;
-  z-index: 1000;
+  z-index: var(--dy-z-modal);
   border-right: 1px solid var(--dy-border);
+  transition: transform var(--dy-duration-normal) var(--dy-ease-standard);
 }
 
 .nav-logo {
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 }
 
 .nav-logo a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
+  gap: 4px;
 }
 
-.logo-text {
-  font-size: 20px;
-  font-weight: bold;
-  color: var(--dy-text-primary);
+.logo-text-img {
+  width: 100%;
+  max-width: 70px;
+  height: auto;
+  display: block;
 }
 
 .nav-menu {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--dy-space-2);
   flex: 1;
 }
 
 .nav-divider {
   height: 1px;
   background: var(--dy-border);
-  margin: 8px 8px;
+  margin: var(--dy-space-2) var(--dy-space-2);
 }
 
 .nav-theme {
-  margin: 16px 0;
+  margin: var(--dy-space-4) 0;
 }
 
 .nav-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   gap: 4px;
-  padding: 12px 8px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  cursor: pointer;
+  text-align: left;
+  padding: 6px var(--dy-space-2);
+  border-radius: var(--dy-radius-md);
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
+  text-decoration: none;
 }
 
 .nav-item:hover {
@@ -160,17 +197,37 @@ const handleRegister = () => {
 }
 
 .nav-icon {
-  font-size: 24px;
-  transition: transform 0.2s ease;
+  font-size: var(--dy-text-3xl);
+  transition: transform var(--dy-duration-fast) var(--dy-ease-standard);
 }
 
 .nav-label {
-  font-size: 11px;
+  font-size: var(--dy-text-lg);
   color: var(--dy-text-secondary);
 }
 
 .nav-item.active .nav-label {
   color: var(--dy-text-primary);
+}
+
+.nav-refresh-btn {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--dy-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dy-duration-fast) var(--dy-ease-standard),
+    color var(--dy-duration-fast) var(--dy-ease-standard);
+}
+
+.nav-refresh-btn:hover {
+  background: var(--dy-bg-hover);
+  color: var(--dy-accent);
 }
 
 .nav-user,
@@ -179,26 +236,26 @@ const handleRegister = () => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--dy-space-2);
 }
 
 .user-avatar {
   width: 36px;
   height: 36px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 50%;
+  border-radius: var(--dy-radius-full);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  font-weight: bold;
+  font-size: var(--dy-text-md);
+  font-weight: var(--dy-font-bold);
   color: white;
 }
 
 .user-avatar-img {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: var(--dy-radius-full);
   object-fit: cover;
 }
 
@@ -215,11 +272,11 @@ const handleRegister = () => {
   background: transparent;
   border: 1px solid var(--dy-border);
   color: var(--dy-text-secondary);
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-size: 11px;
+  padding: var(--dy-space-1) var(--dy-space-3);
+  border-radius: var(--dy-radius-sm);
+  font-size: var(--dy-text-xs);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
 }
 
 .logout-btn:hover {
@@ -228,11 +285,11 @@ const handleRegister = () => {
 }
 
 .auth-btn {
-  padding: 6px 16px;
-  border-radius: 4px;
-  font-size: 12px;
+  padding: var(--dy-space-1) var(--dy-space-4);
+  border-radius: var(--dy-radius-sm);
+  font-size: var(--dy-text-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dy-duration-fast) var(--dy-ease-standard);
   border: none;
   text-decoration: none;
   display: inline-block;
@@ -245,7 +302,7 @@ const handleRegister = () => {
 }
 
 .login-btn:hover {
-  background: #e6264d;
+  background: var(--dy-accent-hover);
 }
 
 .register-btn {
@@ -257,5 +314,43 @@ const handleRegister = () => {
 .register-btn:hover {
   border-color: var(--dy-text-secondary);
   color: var(--dy-text-primary);
+}
+
+/* ============================================================
+   移动端抽屉化：默认隐藏，汉堡按钮唤出
+   ============================================================ */
+.nav-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .side-nav {
+    transform: translateX(-100%);
+    box-shadow: var(--dy-shadow-xl);
+  }
+
+  .side-nav.nav-open {
+    transform: translateX(0);
+  }
+
+  .nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: calc(var(--dy-z-modal) - 1);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: navOverlayFadeIn var(--dy-duration-fast) var(--dy-ease-standard);
+  }
+}
+
+@keyframes navOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 </style>

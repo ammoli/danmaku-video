@@ -6,8 +6,8 @@
           <el-icon><ArrowLeft /></el-icon>
         </el-button>
         <div>
-          <h1 class="text-2xl font-bold text-slate-100">视频审核</h1>
-          <p v-if="video" class="text-sm text-slate-400 mt-1">视频ID: {{ video.id }}</p>
+          <h1 class="text-2xl font-bold text-slate-50 tracking-tight">视频审核</h1>
+          <p v-if="video" class="text-sm text-slate-500 mt-1">视频ID: {{ video.id }}</p>
         </div>
       </div>
     </div>
@@ -104,8 +104,8 @@
         </div>
 
         <div class="space-y-4">
-          <div class="bg-surface rounded-xl border border-surface-light p-6">
-            <h2 class="text-lg font-semibold text-slate-200 mb-4">视频信息</h2>
+          <div class="glass-card p-6">
+            <h2 class="text-lg font-semibold text-slate-100 mb-4">视频信息</h2>
             <div class="space-y-4">
               <div>
                 <label class="block text-sm text-slate-400 mb-1">视频标题</label>
@@ -138,8 +138,8 @@
             </div>
           </div>
 
-          <div class="bg-surface rounded-xl border border-surface-light p-6">
-            <h2 class="text-lg font-semibold text-slate-200 mb-4">审核操作</h2>
+          <div class="glass-card p-6">
+            <h2 class="text-lg font-semibold text-slate-100 mb-4">审核操作</h2>
             <div class="space-y-3">
               <el-button type="primary" class="w-full" @click="handleApprove">
                 <el-icon><CircleCheck /></el-icon>

@@ -93,4 +93,14 @@ public class VideoDTO implements Serializable {
      * 上传用户头像URL
      */
     private String avatar;
+
+    /**
+     * 收藏数
+     */
+    private Long favoriteCount;
+
+    /**
+     * 最近观看时间（仅观看历史列表使用）
+     */
+    private LocalDateTime watchTime;
 }

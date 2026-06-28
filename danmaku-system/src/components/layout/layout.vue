@@ -7,7 +7,11 @@
       :class="collapsed ? 'ml-16' : 'ml-60'"
     >
       <div class="p-6">
-        <router-view />
+        <router-view v-slot="{ Component }">
+          <transition name="router-view" mode="out-in">
+            <component :is="Component" />
+          </transition>
+        </router-view>
       </div>
     </main>
   </div>

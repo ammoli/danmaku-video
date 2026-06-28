@@ -2,6 +2,7 @@ package com.danmaku.user.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.danmaku.common.constant.ResultCode;
 import com.danmaku.common.exception.BusinessException;
 import com.danmaku.common.model.response.UserResponse;
 import com.danmaku.user.entity.User;
@@ -29,12 +30,12 @@ public class UserFollowServiceImpl implements UserFollowService {
     @Override
     public void followUser(Long userId, Long targetUserId) {
         if (userId.equals(targetUserId)) {
-            throw new BusinessException(400, "不能关注自己");
+            throw new BusinessException(ResultCode.FOLLOW_SELF.getCode(), ResultCode.FOLLOW_SELF.getMessage());
         }
 
         User targetUser = userMapper.selectById(targetUserId);
         if (targetUser == null) {
-            throw new BusinessException(404, "目标用户不存在");
+            throw new BusinessException(ResultCode.NOT_FOUND.getCode(), "目标用户不存在");
         }
 
         LambdaQueryWrapper<UserFollow> wrapper = new LambdaQueryWrapper<>();
@@ -42,7 +43,7 @@ public class UserFollowServiceImpl implements UserFollowService {
                .eq(UserFollow::getFollowingId, targetUserId);
 
         if (userFollowMapper.exists(wrapper)) {
-            throw new BusinessException(400, "已经关注过了");
+            throw new BusinessException(ResultCode.ALREADY_FOLLOWED.getCode(), ResultCode.ALREADY_FOLLOWED.getMessage());
         }
 
         UserFollow userFollow = new UserFollow();
@@ -60,7 +61,7 @@ public class UserFollowServiceImpl implements UserFollowService {
 
         UserFollow userFollow = userFollowMapper.selectOne(wrapper);
         if (userFollow == null) {
-            throw new BusinessException(400, "还没有关注该用户");
+            throw new BusinessException(ResultCode.NOT_FOLLOWED_YET.getCode(), ResultCode.NOT_FOLLOWED_YET.getMessage());
         }
 
         userFollowMapper.deleteById(userFollow.getId());

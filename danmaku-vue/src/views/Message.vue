@@ -416,9 +416,9 @@ onMounted(() => {
 }
 
 .main-content {
-  margin-left: 80px;
+  margin-left: var(--dy-sidebar-width);
   padding: 0 24px 24px;
-  max-width: calc(100vw - 80px);
+  max-width: calc(100vw - var(--dy-sidebar-width));
 }
 
 .message-container {

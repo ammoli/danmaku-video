@@ -26,7 +26,7 @@ export const videoApi = {
   },
 
   unlikeVideo(id) {
-    return request.post(`/video/${id}/unlike`)
+    return request.delete(`/video/${id}/like`)
   },
 
   favoriteVideo(id) {
@@ -34,7 +34,7 @@ export const videoApi = {
   },
 
   unfavoriteVideo(id) {
-    return request.post(`/video/${id}/unfavorite`)
+    return request.delete(`/video/${id}/favorite`)
   },
 
   getMyVideos(params) {
@@ -59,5 +59,21 @@ export const videoApi = {
 
   updateVideo(id, data) {
     return request.put(`/video/${id}`, data)
+  },
+
+  recordWatchHistory(id) {
+    return request.post(`/video/${id}/history`)
+  },
+
+  getWatchHistory(params) {
+    return request.get('/video/my/history', { params })
+  },
+
+  clearWatchHistory() {
+    return request.delete('/video/my/history')
+  },
+
+  deleteWatchHistory(videoId) {
+    return request.delete(`/video/${videoId}/history`)
   }
 }

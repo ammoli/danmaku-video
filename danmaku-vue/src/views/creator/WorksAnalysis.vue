@@ -57,7 +57,6 @@
           <div class="col-title">标题</div>
           <div class="col-views">播放量</div>
           <div class="col-likes">点赞</div>
-          <div class="col-coins">投币</div>
           <div class="col-comments">评论</div>
           <div class="col-danmus">弹幕</div>
         </div>
@@ -75,7 +74,6 @@
             </div>
             <div class="col-views">{{ formatCount(work.viewCount) }}</div>
             <div class="col-likes">{{ formatCount(work.likeCount) }}</div>
-            <div class="col-coins">{{ formatCount(work.coinCount) }}</div>
             <div class="col-comments">{{ formatCount(work.commentCount) }}</div>
             <div class="col-danmus">{{ formatCount(work.danmuCount) }}</div>
           </div>
@@ -154,7 +152,6 @@ const getDefaultTrendChartData = () => {
 
 const getDefaultPieChartData = () => [
   { name: '点赞', value: 89500 },
-  { name: '投币/收藏', value: 34500 },
   { name: '评论', value: 12300 },
   { name: '弹幕', value: 28000 }
 ]
@@ -193,20 +190,11 @@ const loadMockData = () => {
 
   pieChartData.value = [
     { name: '点赞', value: 89500 },
-    { name: '投币', value: 34500 },
     { name: '评论', value: 12300 },
     { name: '收藏', value: 28000 }
   ]
 
   worksList.value = [
-    { id: 1, title: '【4K】震撼！超燃动作场面合集', viewCount: 520000, likeCount: 45000, coinCount: 25000, commentCount: 3200, danmuCount: 8900, coverUrl: '' },
-    { id: 2, title: '三分钟学会这个神级操作', viewCount: 380000, likeCount: 32000, coinCount: 18000, commentCount: 2100, danmuCount: 6500, coverUrl: '' },
-    { id: 3, title: '深度解析这部年度神作', viewCount: 290000, likeCount: 28000, coinCount: 15000, commentCount: 1800, danmuCount: 4800, coverUrl: '' },
-    { id: 4, title: '搞笑日常：当代年轻人的真实生活', viewCount: 245000, likeCount: 21000, coinCount: 12000, commentCount: 1500, danmuCount: 3200, coverUrl: '' },
-    { id: 5, title: '教程：从零开始学剪辑', viewCount: 198000, likeCount: 18000, coinCount: 9500, commentCount: 1200, danmuCount: 2800, coverUrl: '' },
-    { id: 6, title: '旅行vlog：东京7日深度游', viewCount: 156000, likeCount: 14000, coinCount: 7200, commentCount: 980, danmuCount: 2100, coverUrl: '' },
-    { id: 7, title: '美食探店：隐藏在小巷里的米其林', viewCount: 134000, likeCount: 11000, coinCount: 5800, commentCount: 850, danmuCount: 1800, coverUrl: '' },
-    { id: 8, title: '游戏实况：这个boss我打了三天', viewCount: 112000, likeCount: 9500, coinCount: 4800, commentCount: 720, danmuCount: 1500, coverUrl: '' }
   ]
 
   initCharts()
@@ -525,7 +513,6 @@ onUnmounted(() => {
   padding: 0 12px;
 }
 
-.col-views, .col-likes, .col-coins, .col-comments, .col-danmus {
   width: 70px;
   flex-shrink: 0;
   text-align: center;

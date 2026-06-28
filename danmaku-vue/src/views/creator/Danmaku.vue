@@ -465,21 +465,21 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 12px 24px;
-  background: #f5f5f5;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
   flex: 1;
 }
 
 .stat-item.normal {
-  background: #f6ffed;
+  background: var(--dy-color-success-bg);
 }
 
 .stat-item.blocked {
-  background: #fff2f0;
+  background: var(--dy-color-danger-bg);
 }
 
 .stat-item.today {
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
 }
 
 .stat-label {
@@ -495,15 +495,15 @@ onMounted(() => {
 }
 
 .stat-item.normal .stat-value {
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .stat-item.blocked .stat-value {
-  color: #ff4d4f;
+  color: var(--dy-color-danger);
 }
 
 .stat-item.today .stat-value {
-  color: #1890ff;
+  color: var(--dy-color-info);
 }
 
 .batch-bar {
@@ -512,14 +512,14 @@ onMounted(() => {
   gap: 12px;
   margin-bottom: 16px;
   padding: 12px 16px;
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
   border-radius: 8px;
-  border: 1px solid #91d5ff;
+  border: 1px solid var(--dy-color-info-border);
 }
 
 .batch-info {
   font-size: 13px;
-  color: #1890ff;
+  color: var(--dy-color-info);
   font-weight: 500;
   margin-right: auto;
 }
@@ -535,19 +535,19 @@ onMounted(() => {
 }
 
 .block-batch-btn {
-  background: #faad14;
+  background: var(--dy-color-warning);
 }
 
 .unblock-batch-btn {
-  background: #52c41a;
+  background: var(--dy-color-success);
 }
 
 .delete-batch-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
 }
 
 .cancel-batch-btn {
-  background: #999;
+  background: var(--dy-border-strong);
 }
 
 .batch-btn:hover {
@@ -570,10 +570,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 12px 16px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   font-size: 13px;
   font-weight: 500;
-  color: #666;
+  color: var(--dy-text-secondary);
   border-bottom: 1px solid #f0f0f0;
   min-width: 960px;
 }
@@ -592,7 +592,7 @@ onMounted(() => {
 }
 
 .table-row:hover {
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
 }
 
 .col-check {
@@ -613,7 +613,7 @@ onMounted(() => {
   width: 50px;
   flex-shrink: 0;
   text-align: center;
-  color: #999;
+  color: var(--dy-text-muted);
   font-size: 12px;
 }
 
@@ -657,7 +657,7 @@ onMounted(() => {
 
 .video-title {
   font-size: 12px;
-  color: #666;
+  color: var(--dy-text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -672,9 +672,9 @@ onMounted(() => {
 
 .time-point {
   font-size: 12px;
-  color: #1890ff;
+  color: var(--dy-color-info);
   font-family: monospace;
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -687,7 +687,7 @@ onMounted(() => {
 
 .content-text {
   font-size: 13px;
-  color: #666;
+  color: var(--dy-text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -696,7 +696,7 @@ onMounted(() => {
 
 .blocked-content {
   text-decoration: line-through;
-  color: #999;
+  color: var(--dy-text-muted);
 }
 
 .col-type {
@@ -709,30 +709,30 @@ onMounted(() => {
   font-size: 11px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: #f5f5f5;
-  color: #666;
+  background: var(--dy-bg-secondary);
+  color: var(--dy-text-secondary);
 }
 
 .type-tag.scroll {
-  background: #e6f7ff;
-  color: #1890ff;
+  background: var(--dy-color-info-bg);
+  color: var(--dy-color-info);
 }
 
 .type-tag.top {
-  background: #f6ffed;
-  color: #52c41a;
+  background: var(--dy-color-success-bg);
+  color: var(--dy-color-success);
 }
 
 .type-tag.bottom {
-  background: #fffbe6;
-  color: #faad14;
+  background: var(--dy-color-warning-bg);
+  color: var(--dy-color-warning);
 }
 
 .col-time {
   width: 90px;
   flex-shrink: 0;
   text-align: center;
-  color: #999;
+  color: var(--dy-text-muted);
   font-size: 12px;
 }
 
@@ -750,13 +750,13 @@ onMounted(() => {
 }
 
 .status-badge.normal {
-  background: #f6ffed;
-  color: #52c41a;
+  background: var(--dy-color-success-bg);
+  color: var(--dy-color-success);
 }
 
 .status-badge.blocked {
-  background: #fff2f0;
-  color: #ff4d4f;
+  background: var(--dy-color-danger-bg);
+  color: var(--dy-color-danger);
 }
 
 .col-actions {
@@ -778,15 +778,15 @@ onMounted(() => {
 }
 
 .block-btn {
-  background: #faad14;
+  background: var(--dy-color-warning);
 }
 
 .unblock-btn {
-  background: #52c41a;
+  background: var(--dy-color-success);
 }
 
 .delete-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
 }
 
 .action-btn:hover {

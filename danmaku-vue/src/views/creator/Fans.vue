@@ -386,21 +386,21 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   padding: 12px 24px;
-  background: #f5f5f5;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
   flex: 1;
 }
 
 .stat-item.today {
-  background: #e6f7ff;
+  background: var(--dy-color-info-bg);
 }
 
 .stat-item.active {
-  background: #f6ffed;
+  background: var(--dy-color-success-bg);
 }
 
 .stat-item.inactive {
-  background: #fffbe6;
+  background: var(--dy-color-warning-bg);
 }
 
 .stat-label {
@@ -416,15 +416,15 @@ onMounted(() => {
 }
 
 .stat-item.today .stat-value {
-  color: #1890ff;
+  color: var(--dy-color-info);
 }
 
 .stat-item.active .stat-value {
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .stat-item.inactive .stat-value {
-  color: #faad14;
+  color: var(--dy-color-warning);
 }
 
 .table-section {
@@ -443,10 +443,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   padding: 12px 16px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   font-size: 13px;
   font-weight: 500;
-  color: #666;
+  color: var(--dy-text-secondary);
   border-bottom: 1px solid #f0f0f0;
 }
 
@@ -463,14 +463,14 @@ onMounted(() => {
 }
 
 .table-row:hover {
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
 }
 
 .col-rank {
   width: 50px;
   flex-shrink: 0;
   text-align: center;
-  color: #999;
+  color: var(--dy-text-muted);
   font-size: 12px;
 }
 
@@ -525,7 +525,7 @@ onMounted(() => {
 
 .user-sign {
   font-size: 11px;
-  color: #999;
+  color: var(--dy-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -535,7 +535,7 @@ onMounted(() => {
   width: 80px;
   flex-shrink: 0;
   text-align: center;
-  color: #666;
+  color: var(--dy-text-secondary);
   font-size: 13px;
 }
 
@@ -543,7 +543,7 @@ onMounted(() => {
   width: 120px;
   flex-shrink: 0;
   text-align: center;
-  color: #666;
+  color: var(--dy-text-secondary);
   font-size: 13px;
 }
 
@@ -559,15 +559,15 @@ onMounted(() => {
 }
 
 .interaction-count.active {
-  color: #52c41a;
+  color: var(--dy-color-success);
 }
 
 .interaction-count.normal {
-  color: #1890ff;
+  color: var(--dy-color-info);
 }
 
 .interaction-count.inactive {
-  color: #999;
+  color: var(--dy-text-muted);
 }
 
 .col-activity {
@@ -584,18 +584,18 @@ onMounted(() => {
 }
 
 .activity-badge.active {
-  background: #f6ffed;
-  color: #52c41a;
+  background: var(--dy-color-success-bg);
+  color: var(--dy-color-success);
 }
 
 .activity-badge.normal {
-  background: #e6f7ff;
-  color: #1890ff;
+  background: var(--dy-color-info-bg);
+  color: var(--dy-color-info);
 }
 
 .activity-badge.inactive {
-  background: #f5f5f5;
-  color: #999;
+  background: var(--dy-bg-secondary);
+  color: var(--dy-text-muted);
 }
 
 .col-actions {
@@ -617,7 +617,7 @@ onMounted(() => {
 }
 
 .view-btn {
-  background: #1890ff;
+  background: var(--dy-color-info);
 }
 
 .message-btn {
@@ -625,7 +625,7 @@ onMounted(() => {
 }
 
 .remove-btn {
-  background: #ff4d4f;
+  background: var(--dy-color-danger);
 }
 
 .action-btn:hover {
@@ -766,7 +766,7 @@ onMounted(() => {
 
 .detail-signature {
   font-size: 13px;
-  color: #999;
+  color: var(--dy-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -783,7 +783,7 @@ onMounted(() => {
   flex-direction: column;
   gap: 4px;
   padding: 10px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
 }
 
@@ -800,7 +800,7 @@ onMounted(() => {
 
 .detail-section {
   padding: 12px;
-  background: #fafafa;
+  background: var(--dy-bg-secondary);
   border-radius: 8px;
 }
 
@@ -851,6 +851,6 @@ onMounted(() => {
 }
 
 .close-btn:hover {
-  background: #e0e0e0;
+  background: var(--dy-border-strong);
 }
 </style>

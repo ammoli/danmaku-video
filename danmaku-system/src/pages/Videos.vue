@@ -1,7 +1,11 @@
 <template>
-  <div>
-    <div class="flex items-center justify-between mb-6">
-      <div class="flex items-center gap-4">
+  <div class="space-y-6">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-50 tracking-tight">视频管理</h1>
+        <p class="text-sm text-slate-500 mt-1">审核、上下架与管理平台所有视频</p>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
         <div class="relative w-72">
           <el-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" :size="16"><Search /></el-icon>
           <input
@@ -9,7 +13,7 @@
             v-model="keyword"
             @keydown.enter="page = 1; fetchVideos()"
             placeholder="搜索视频ID或标题..."
-            class="w-full pl-9 pr-4 py-2 bg-surface-light/50 border border-surface-light rounded-lg text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-primary/50"
+            class="w-full pl-9 pr-4 py-2 rounded-xl text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none transition-all duration-200 page-search-input"
           />
         </div>
         <el-button @click="page = 1; fetchVideos()">
@@ -25,7 +29,7 @@
       </div>
     </div>
 
-    <div class="bg-surface rounded-xl border border-surface-light overflow-hidden">
+    <div class="glass-card overflow-hidden">
       <el-table :data="videos" v-loading="loading" style="width: 100%">
         <el-table-column label="标题" min-width="250">
           <template #default="{ row }">

@@ -3,6 +3,7 @@ package com.danmaku.user.dubbo.provider;
 import com.danmaku.common.model.dto.UserDTO;
 import com.danmaku.common.model.response.UserResponse;
 import com.danmaku.common.dubbo.service.UserDubboService;
+import com.danmaku.user.service.UserFollowService;
 import com.danmaku.user.service.impl.UserServiceImpl;
 import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.beans.BeanUtils;
@@ -16,6 +17,9 @@ public class UserDubboProvider implements UserDubboService {
 
     @Autowired
     private UserServiceImpl userService;
+
+    @Autowired
+    private UserFollowService userFollowService;
 
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
@@ -64,5 +68,15 @@ public class UserDubboProvider implements UserDubboService {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    @Override
+    public Long getFollowerCount(Long userId) {
+        return userFollowService.getFollowerCount(userId);
+    }
+
+    @Override
+    public Long getFollowingCount(Long userId) {
+        return userFollowService.getFollowingCount(userId);
     }
 }

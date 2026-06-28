@@ -1,7 +1,10 @@
 <template>
-  <div>
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-bold text-slate-100">创作者申请</h1>
+  <div class="space-y-6">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-50 tracking-tight">创作者申请</h1>
+        <p class="text-sm text-slate-500 mt-1">审核用户提交的创作者认证申请</p>
+      </div>
       <el-select v-model="filterStatus" @change="page = 1; fetchApplications()" style="width: 120px" placeholder="状态筛选">
         <el-option label="全部" :value="null" />
         <el-option label="待审核" :value="0" />
@@ -10,7 +13,7 @@
       </el-select>
     </div>
 
-    <div class="bg-surface rounded-xl border border-surface-light overflow-hidden">
+    <div class="glass-card overflow-hidden">
       <el-table :data="applications" v-loading="loading" style="width: 100%">
         <el-table-column prop="id" label="ID" width="70" />
         <el-table-column label="申请人" min-width="120">

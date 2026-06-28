@@ -213,9 +213,9 @@ onMounted(() => {
 
 .main-content {
   flex: 1;
-  margin-left: 80px;
+  margin-left: var(--dy-sidebar-width);
   padding: 0 24px 40px;
-  max-width: calc(100vw - 80px);
+  max-width: calc(100vw - var(--dy-sidebar-width));
   animation: fadeInUp 0.5s ease-out;
 }
 
@@ -342,20 +342,14 @@ onMounted(() => {
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
   border: 1px solid var(--dy-border);
   position: relative;
 }
 
 .home-card:hover {
-  transform: translateY(-6px) scale(1.015);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
   border-color: var(--dy-accent);
-}
-
-.home-card:active {
-  transform: translateY(-3px) scale(1.005);
 }
 
 .home-card::after {
@@ -365,16 +359,11 @@ onMounted(() => {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease;
   box-shadow: inset 0 0 0 2px var(--dy-accent);
 }
 
 .home-card:hover::after {
   opacity: 1;
-}
-
-.home-card:hover .home-card-cover img {
-  transform: scale(1.08);
 }
 
 .home-card:hover .home-card-overlay {
@@ -434,7 +423,7 @@ onMounted(() => {
 .home-card-duration {
   position: absolute;
   bottom: 10px;
-  right: 10px;
+  left: 10px;
   background: rgba(0, 0, 0, 0.8);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -451,11 +440,9 @@ onMounted(() => {
 .home-card-stats {
   position: absolute;
   bottom: 10px;
-  left: 10px;
-  right: 80px;
+  right: 10px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 10px;
   z-index: 2;
 }

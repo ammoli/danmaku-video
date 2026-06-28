@@ -343,20 +343,20 @@ onMounted(() => {
 .page-title {
   font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: var(--dy-text-primary);
   margin: 0 0 24px;
 }
 
 /* 上传区域 */
 .upload-card {
-  background: #fff;
+  background: var(--dy-bg-card);
   border-radius: 8px;
   padding: 40px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
 
 .upload-area {
-  border: 2px dashed #e5e5e5;
+  border: 2px dashed var(--dy-border);
   border-radius: 8px;
   padding: 60px 40px;
   text-align: center;
@@ -365,8 +365,8 @@ onMounted(() => {
 }
 
 .upload-area:hover {
-  border-color: #ff6b6b;
-  background: #fff5f5;
+  border-color: var(--dy-color-danger);
+  background: var(--dy-color-danger-bg);
 }
 
 .uploading-overlay {
@@ -380,8 +380,8 @@ onMounted(() => {
 .upload-spinner {
   width: 48px;
   height: 48px;
-  border: 4px solid #e5e5e5;
-  border-top-color: #ff6b6b;
+  border: 4px solid var(--dy-border);
+  border-top-color: var(--dy-color-danger);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -392,7 +392,7 @@ onMounted(() => {
 
 .uploading-text {
   font-size: 16px;
-  color: #666;
+  color: var(--dy-text-secondary);
   margin: 0;
 }
 
@@ -400,7 +400,7 @@ onMounted(() => {
   width: 80%;
   max-width: 300px;
   height: 8px;
-  background: #f0f0f0;
+  background: var(--dy-bg-hover);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -413,7 +413,7 @@ onMounted(() => {
 
 .progress-text {
   font-size: 14px;
-  color: #999;
+  color: var(--dy-text-muted);
   margin: 0;
 }
 
@@ -424,13 +424,13 @@ onMounted(() => {
 
 .upload-text {
   font-size: 16px;
-  color: #666;
+  color: var(--dy-text-secondary);
   margin: 0 0 8px;
 }
 
 .upload-hint {
   font-size: 13px;
-  color: #999;
+  color: var(--dy-text-muted);
   margin: 0;
 }
 
@@ -450,7 +450,7 @@ onMounted(() => {
 }
 
 .form-card {
-  background: #fff;
+  background: var(--dy-bg-card);
   border-radius: 8px;
   padding: 24px;
   margin-bottom: 16px;
@@ -460,7 +460,7 @@ onMounted(() => {
 .card-title {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--dy-text-primary);
   margin: 0 0 20px;
 }
 
@@ -476,14 +476,14 @@ onMounted(() => {
 .form-label {
   display: block;
   font-size: 13px;
-  color: #666;
+  color: var(--dy-text-secondary);
   margin-bottom: 8px;
 }
 
 .form-input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--dy-border);
   border-radius: 6px;
   font-size: 14px;
   outline: none;
@@ -491,13 +491,13 @@ onMounted(() => {
 }
 
 .form-input:focus {
-  border-color: #ff6b6b;
+  border-color: var(--dy-color-danger);
 }
 
 .form-textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--dy-border);
   border-radius: 6px;
   font-size: 14px;
   outline: none;
@@ -507,22 +507,22 @@ onMounted(() => {
 }
 
 .form-textarea:focus {
-  border-color: #ff6b6b;
+  border-color: var(--dy-color-danger);
 }
 
 .form-select {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--dy-border);
   border-radius: 6px;
   font-size: 14px;
   outline: none;
-  background: #fff;
+  background: var(--dy-bg-card);
   cursor: pointer;
 }
 
 .form-select:focus {
-  border-color: #ff6b6b;
+  border-color: var(--dy-color-danger);
 }
 
 .char-count {
@@ -530,12 +530,12 @@ onMounted(() => {
   right: 0;
   bottom: -18px;
   font-size: 11px;
-  color: #999;
+  color: var(--dy-text-muted);
 }
 
 /* 封面设置 */
 .cover-area {
-  border: 2px dashed #e5e5e5;
+  border: 2px dashed var(--dy-border);
   border-radius: 8px;
   padding: 40px;
   text-align: center;
@@ -548,8 +548,8 @@ onMounted(() => {
 }
 
 .cover-area:hover {
-  border-color: #ff6b6b;
-  background: #fff5f5;
+  border-color: var(--dy-color-danger);
+  background: var(--dy-color-danger-bg);
 }
 
 .cover-preview {
@@ -570,7 +570,7 @@ onMounted(() => {
 
 .cover-text {
   font-size: 13px;
-  color: #999;
+  color: var(--dy-text-muted);
   margin: 0;
 }
 
@@ -584,18 +584,18 @@ onMounted(() => {
 
 .btn-cancel {
   padding: 10px 24px;
-  background: #f5f5f5;
-  border: 1px solid #e5e5e5;
+  background: var(--dy-bg-secondary);
+  border: 1px solid var(--dy-border);
   border-radius: 6px;
   font-size: 14px;
-  color: #666;
+  color: var(--dy-text-secondary);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .btn-cancel:hover {
-  background: #e5e5e5;
-  color: #333;
+  background: var(--dy-bg-hover);
+  color: var(--dy-text-primary);
 }
 
 .btn-submit {
@@ -622,12 +622,12 @@ onMounted(() => {
 .preview-title {
   font-size: 15px;
   font-weight: 600;
-  color: #333;
+  color: var(--dy-text-primary);
   margin: 0 0 16px;
 }
 
 .preview-content {
-  background: #fff;
+  background: var(--dy-bg-card);
   border-radius: 8px;
   padding: 16px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
@@ -652,7 +652,7 @@ onMounted(() => {
 
 .video-name {
   font-size: 13px;
-  color: #333;
+  color: var(--dy-text-primary);
   margin: 0 0 4px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -661,7 +661,7 @@ onMounted(() => {
 
 .video-size {
   font-size: 12px;
-  color: #999;
+  color: var(--dy-text-muted);
   margin: 0;
 }
 
@@ -672,17 +672,17 @@ onMounted(() => {
 
 .btn-small {
   padding: 4px 12px;
-  background: #f5f5f5;
-  border: 1px solid #e5e5e5;
+  background: var(--dy-bg-secondary);
+  border: 1px solid var(--dy-border);
   border-radius: 4px;
   font-size: 12px;
-  color: #666;
+  color: var(--dy-text-secondary);
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .btn-small:hover {
-  background: #e5e5e5;
-  color: #333;
+  background: var(--dy-bg-hover);
+  color: var(--dy-text-primary);
 }
 </style>
