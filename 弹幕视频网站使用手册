@@ -1,0 +1,145 @@
+# 莯郴 - 弹幕视频网站使用手册
+
+---
+
+## 目录
+
+1. [系统架构](#2-系统架构)
+2. [部署指南](#3-部署指南)
+3. [常见问题](#6-常见问题)
+
+### 技术栈概览
+
+| 层级 | 技术选型 |
+|------|----------|
+| 前端（用户端） | Vue 3 + Vue Router + Pinia + Element Plus |
+| 前端（管理后台） | Vue 3 + Vue Router + Pinia + Element Plus + TailwindCSS + ECharts |
+| 后端 | Java 17 + Spring Boot 3.1 + Spring Cloud + Dubbo 3.2 |
+| 微服务网关 | Spring Cloud Gateway + JWT 鉴权 + 限流 |
+| 注册中心 | Nacos 2.2 |
+| 数据库 | MySQL 8.0 |
+| 缓存 | Redis 7 |
+| 消息队列 | RabbitMQ 3 |
+| 弹幕实时通信 | WebSocket + RabbitMQ |
+| 部署 | Docker Compose |
+---
+
+## 1. 系统架构
+
+```mermaid
+graph TB
+    subgraph 前端
+        U[用户端 danmaku-vue]
+        A[管理后台 danmaku-system]
+    end
+
+    subgraph 网关
+        GW[Gateway :8080<br/>JWT鉴权 / 限流 / 路由]
+    end
+
+    subgraph 微服务
+        US[用户服务 :8081<br/>danmaku-user]
+        VS[视频服务 :8082<br/>danmaku-video]
+        DS[弹幕服务 :8083<br/>danmaku-danmaku]
+    end
+
+    subgraph 中间件
+        DB[(MySQL 8.0<br/>:3306)]
+        RD[(Redis 7<br/>:6379)]
+        MQ[RabbitMQ 3<br/>:5672/:15672]
+        NC[Nacos 2.2<br/>:8848]
+    end
+
+### 微服务职责
+
+| 服务 | 端口 | 职责 |
+|------|------|------|
+| **danmaku-gateway** | 8080 | API 网关：路由转发、JWT 鉴权、接口限流 |
+| **danmaku-user** | 8081 | 用户注册/登录/资料、关注、私信、举报、公告、角色权限、创作者申请 |
+| **danmaku-video** | 8082 | 视频上传/播放/收藏/点赞、评论、观看历史、推荐、分区 |
+| **danmaku-danmaku** | 8083 | 弹幕发送/接收、WebSocket 实时推送、弹幕审核 |
+| **danmaku-common** | - | 公共模块：JWT 工具、统一响应、异常处理、常量 |
+---
+
+## 2. 部署指南
+
+### 2.1 环境要求
+
+| 依赖 | 版本 |
+|------|------|
+| JDK | 17+ |
+| Maven | 3.8+ |
+| Node.js | 18+ |
+### 2.2 本地开发部署
+
+**后端启动顺序**（需先启动中间件）：
+
+# 1. 启动中间件（MySQL、Redis、Nacos、RabbitMQ）
+docker compose up -d mysql redis nacos rabbitmq
+
+# 2. 导入数据库
+danmaku_db.sql
+# 3. 编译后端
+cd danmaku-parent
+mvn clean package -DskipTests
+
+# 4. 按顺序启动服务
+java -jar danmaku-user/target/danmaku-user-1.0.0.jar
+java -jar danmaku-video/target/danmaku-video-1.0.0.jar
+java -jar danmaku-danmaku/target/danmaku-danmaku-1.0.0.jar
+java -jar danmaku-gateway/target/danmaku-gateway-1.0.0.jar
+```
+
+**前端启动**：
+
+```bash
+# 用户端
+cd danmaku-vue
+npm install
+npm run dev
+
+# 管理后台
+cd danmaku-system
+npm install
+npm run dev
+```
+
+### 2.4 服务端口一览
+
+| 服务 | 端口 | 访问地址 |
+|------|------|----------|
+| API 网关 | 8080 | `http://localhost:8080` |
+| 用户服务 | 8081 | `http://localhost:8081` |
+| 视频服务 | 8082 | `http://localhost:8082` |
+| 弹幕服务 | 8083 | `http://localhost:8083` |
+| Nacos 控制台 | 8848 | `http://localhost:8848/nacos`（默认账号 nacos/nacos） |
+| RabbitMQ 控制台 | 15672 | `http://localhost:15672`（默认账号 guest/guest） |
+| MySQL | 3306 | root/root |
+| Redis | 6379 | 无密码 |
+
+---
+### 2.5 前端账户和后台管理使用网站使用
+
+用户端（主网站）
+账号使用user表中的username字段或email字段
+密码统一为123456
+
+管理端（后台管理）
+账户：管理员
+密码：123123
+
+### Q: 服务启动顺序是什么？
+
+推荐启动顺序：
+1. MySQL → Redis → Nacos → RabbitMQ（中间件先行）
+2. danmaku-user → danmaku-video → danmaku-danmaku（业务服务）
+3. danmaku-gateway（网关最后启动）
+4. 前端项目
+
+### Q: 如何访问 Nacos 控制台？
+
+访问 `http://localhost:8848/nacos`，默认账号密码：nacos/nacos
+
+### Q: 如何访问 RabbitMQ 控制台？
+
+访问 `http://localhost:15672`，默认账号密码：guest/guest
